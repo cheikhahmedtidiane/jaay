@@ -1,0 +1,16 @@
+# Les scripts exécutés sous Linux (user-data EC2, scripts bash) doivent garder
+# des fins de ligne LF, même édités sous Windows, sinon ils échouent.
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+
+# Fichiers binaires de test
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.m4a  binary
+*.mp3  binary
+*.wav  binary
+*.ogg  binary

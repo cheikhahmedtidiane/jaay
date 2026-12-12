@@ -1,0 +1,35 @@
+# --- Secrets et identifiants AWS : ne JAMAIS les versionner ---
+.aws/
+credentials
+*.pem
+*.key
+*.p12
+.env
+.env.*
+!.env.example
+
+# --- Artefacts SAM / CloudFormation ---
+.aws-sam/
+samconfig.toml
+packaged*.yaml
+
+# --- Python (fonctions Lambda) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.zip
+
+# --- Node (si la vitrine en utilise) ---
+node_modules/
+
+# --- Éditeurs et systèmes ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Rapports téléchargés pouvant contenir des infos du compte ---
+credential-report*.csv
+*-billing*.csv
