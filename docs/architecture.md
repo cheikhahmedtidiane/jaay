@@ -13,4 +13,5 @@
 ## Points d'entrée (palier 4)
 
 - Fonction `jaay-url-photo` (Function URL, auth NONE pour la démo) : `https://z5k3pnnrn4mrmsaqwdecralyai0ouphk.lambda-url.us-east-1.on.aws/`
+- Fonction `jaay-produits` (Function URL, auth NONE pour la démo) : `https://m2ss3kh2ujgww5id333lduoume0gmhmv.lambda-url.us-east-1.on.aws/`
 - Compartiment photos : `jaay-site-equipe3-ckr`, préfixe `entrees/`
