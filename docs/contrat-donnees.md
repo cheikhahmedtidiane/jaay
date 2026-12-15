@@ -1,4 +1,5 @@
 # Contrat de données (à valider à trois avant le sprint 2)
+Décision validée le 15 décembre 2026 : clé de partition `id` (String), photos dans `entrees/<id>/photo.jpg`, écriture par `UpdateItem`. Validé par : <C>, à confirmer avec A et B.
 
 Les paliers 5 (A), 6 (B) et 7 (C) écrivent tous dans le **même produit**. Ce contrat fixe
 les noms et les règles pour que les trois morceaux s'emboîtent sans surprise.
