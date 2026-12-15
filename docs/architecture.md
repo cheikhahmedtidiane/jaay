@@ -9,3 +9,8 @@
 3. Le dépôt du vocal déclenche une Lambda : Transcribe (fr-FR, vocabulaire personnalisé), puis extraction du produit, du prix et de l'unité.
 4. Bedrock rédige la description ; la vendeuse relit, corrige et publie (`brouillon` → `publie`).
 5. La vitrine (CloudFront + S3) lit le catalogue publié via une Lambda ; l'assistant répond aux clients à partir des produits publiés uniquement.
+
+## Points d'entrée (palier 4)
+
+- Fonction `jaay-url-photo` (Function URL, auth NONE pour la démo) : `https://z5k3pnnrn4mrmsaqwdecralyai0ouphk.lambda-url.us-east-1.on.aws/`
+- Compartiment photos : `jaay-site-equipe3-ckr`, préfixe `entrees/`
