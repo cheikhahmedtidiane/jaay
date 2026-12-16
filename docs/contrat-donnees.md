@@ -25,6 +25,9 @@ s3://<compartiment-photos>/entrees/<id>/vocal.m4a
 | `photo` | S | palier 4 | `entrees/<id>/photo.jpg` |
 | `rayon` | S | palier 5 | `fruits-legumes`, `epices`, `tissus`, `artisanat`, `cosmetiques` |
 | `etiquettes` | L | palier 5 | étiquettes Rekognition retenues + confiance |
+| `scores_rayons` | M | palier 5 | score de chaque rayon (sert à expliquer la décision) |
+| `motif_signalement` | S | palier 5 | présent seulement si `statut = signale` |
+| `date_analyse` | S | palier 5 | horodatage ISO de l'analyse de la photo |
 | `transcription` | S | palier 6 | `Mangues de Casamance, mille francs le kilo` |
 | `produit` | S | palier 6 | `Mangues de Casamance` |
 | `prix` | N | palier 6 | `1000` (en F CFA) |
