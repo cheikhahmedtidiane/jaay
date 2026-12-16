@@ -11,7 +11,6 @@ CHAMPS_AUTORISES = {
 }
 
 HEADERS = {
-    "Access-Control-Allow-Origin": "https://d32pj2anlnzatp.cloudfront.net",
     "Content-Type": "application/json",
 }
 
