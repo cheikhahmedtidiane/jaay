@@ -11,6 +11,7 @@ Résultats : tests/resultats/palier7-<mode>-<date>.csv
 """
 import csv
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -22,17 +23,20 @@ from pathlib import Path
 import boto3
 
 REGION = "us-east-1"
-URL_PRODUITS = "https://m2ss3kh2ujgww5id333lduoume0gmhmv.lambda-url.us-east-1.on.aws/"
-URL_VALIDATION = "https://4ohlu2wbwkiqqmxoxmbsft6lqe0ybekx.lambda-url.us-east-1.on.aws/"
-URL_ASSISTANT = "https://yorj74xedggqenb2fep7drxpje0fyprt.lambda-url.us-east-1.on.aws/"
+URL_PRODUITS = "https://ixtuaovf2adc4cp6cdbe7wxgbe0yxacs.lambda-url.us-east-1.on.aws/"
+URL_VALIDATION = "https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws/"
+URL_ASSISTANT = "https://zjyylabelhde3oesj3kvekgkha0becep.lambda-url.us-east-1.on.aws/"
 RACINE = Path(__file__).resolve().parent.parent
 
-s = boto3.Session(region_name=REGION)
-table = s.resource("dynamodb").Table("jaay-produits")
+COMPTE = "851844343568"
+TABLE = "jaay-equipe3-produits"
+PARAM_CODE = "/jaay-equipe3/code-vendeuse"
+s = boto3.Session(profile_name=os.environ.get("AWS_PROFILE", "jaay-nouveau"), region_name=REGION)
+table = s.resource("dynamodb").Table(TABLE)
 
 
 def code():
-    return s.client("ssm").get_parameter(Name="/jaay/code-vendeuse", WithDecryption=True)["Parameter"]["Value"]
+    return s.client("ssm").get_parameter(Name=PARAM_CODE, WithDecryption=True)["Parameter"]["Value"]
 
 
 def appel(url, corps=None, entetes=None, methode="POST"):
@@ -94,12 +98,14 @@ def securite():
     controle("Publication d'un brouillon valide", st == 200, f"HTTP {st}")
     st, _ = appel(URL_PRODUITS, {"id": "test7-pirate", "produit": "Modifié en douce"})
     controle("Modification publique d'un produit publié", st == 409, f"HTTP {st}")
-    d = s.client("iam").simulate_principal_policy(
-        PolicySourceArn=f"arn:aws:iam::{s.client('sts').get_caller_identity()['Account']}:user/stagiaire",
-        ActionNames=["ssm:GetParameter"],
-        ResourceArns=[f"arn:aws:ssm:{REGION}:502663752660:parameter/jaay/code-vendeuse"],
-    )["EvaluationResults"][0]["EvalDecision"]
-    controle("Le stagiaire lit le code vendeuse", d == "explicitDeny", d)
+    # Compte partagé : pas d'utilisateur « stagiaire » de l'équipe ; le contrôle est fait si STAGIAIRE est défini.
+    if os.environ.get("STAGIAIRE"):
+        d = s.client("iam").simulate_principal_policy(
+            PolicySourceArn=f"arn:aws:iam::{COMPTE}:user/{os.environ['STAGIAIRE']}",
+            ActionNames=["ssm:GetParameter"],
+            ResourceArns=[f"arn:aws:ssm:{REGION}:{COMPTE}:parameter{PARAM_CODE}"],
+        )["EvaluationResults"][0]["EvalDecision"]
+        controle("Le stagiaire lit le code vendeuse", d == "explicitDeny", d)
     for i in ("test7-pirate", "test7-signale"):
         table.delete_item(Key={"id": i})
     print(f"\n{sum(l['resultat'] == 'ok' for l in lignes)}/{len(lignes)} contrôles réussis")

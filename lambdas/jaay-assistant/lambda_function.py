@@ -128,9 +128,11 @@ def lambda_handler(event, context):
             modelId=MODEL_ID,
             system=[{"text": CONSIGNE.format(catalogue=catalogue)}],
             messages=[{"role": "user", "content": [
-                {"text": "Question du client :"},
-                # Seule la question est contrôlée par le garde-fou (anti-injection, sujets interdits).
-                {"guardContent": {"text": {"text": f"<question_client>{question}</question_client>"}}},
+                {"text": "Question du client :\n<question_client>"},
+                # Seule la question brute est contrôlée par le garde-fou (anti-injection, sujets interdits) :
+                # les balises restent hors du contrôle, sinon elles faussent le classement des sujets.
+                {"guardContent": {"text": {"text": question}}},
+                {"text": "</question_client>"},
             ]}],
             inferenceConfig={"maxTokens": 300, "temperature": 0.2},
             guardrailConfig={"guardrailIdentifier": GUARDRAIL_ID,

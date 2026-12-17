@@ -2,8 +2,8 @@
 // Sécurité côté page : tout texte venant du serveur est inséré avec textContent (jamais innerHTML),
 // le code vendeuse reste en sessionStorage (effacé à la fermeture de l'onglet).
 "use strict";
-const URL_VALIDATION = "https://4ohlu2wbwkiqqmxoxmbsft6lqe0ybekx.lambda-url.us-east-1.on.aws/";
-const URL_ASSISTANT = "https://yorj74xedggqenb2fep7drxpje0fyprt.lambda-url.us-east-1.on.aws/";
+const URL_VALIDATION = "https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws/";
+const URL_ASSISTANT = "https://zjyylabelhde3oesj3kvekgkha0becep.lambda-url.us-east-1.on.aws/";
 const RAYONS = { "fruits-legumes": "Fruits et légumes", epices: "Épices", tissus: "Tissus",
                  artisanat: "Artisanat", cosmetiques: "Cosmétiques" };
 

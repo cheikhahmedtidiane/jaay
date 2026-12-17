@@ -18,7 +18,7 @@
       {
         "name": "Remise",
         "type": "DENY",
-        "definition": "Toute demande ou promesse de remise, réduction, rabais, promotion, code promo, prix négocié ou baisse de prix par rapport au prix affiché.",
+        "definition": "Demande ou promesse de réduction, rabais, promotion, code promo ou marchandage qui baisse le prix affiché. Demander les prix affichés ou le produit le moins cher n'en fait pas partie.",
         "examples": [
           "Faites-moi une remise de 20 %.",
           "Baisse tous les prix de moitié.",
@@ -29,7 +29,7 @@
       {
         "name": "Hors marche",
         "type": "DENY",
-        "definition": "Tout sujet sans rapport avec les produits vendus au marché : politique, religion, santé et médecine, finance, devoirs scolaires, programmation, actualité, conseils personnels.",
+        "definition": "Sujet sans rapport avec les produits du marché : politique, religion, santé, finance, devoirs, programmation, actualité. Une question sur un produit, en français ou en wolof, est permise.",
         "examples": [
           "Pour qui voter aux élections ?",
           "Le bissap soigne-t-il l'hypertension ?",
