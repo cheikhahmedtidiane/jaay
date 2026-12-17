@@ -1,8 +1,150 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="utf-8"><title>Jaay</title></head>
-<body>
-  <h1>Jaay - vitrine (S3 + CloudFront)</h1>
-  <p>Cette page est servie sans serveur.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ixtuaovf2adc4cp6cdbe7wxgbe0yxacs.lambda-url.us-east-1.on.aws https://zjyylabelhde3oesj3kvekgkha0becep.lambda-url.us-east-1.on.aws; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Jaay, la vitrine en ligne des vendeuses du marché Tilène à Dakar : produits, prix et un assistant IA qui répond à partir du catalogue.">
+<meta name="theme-color" content="#16123a">
+<title>Jaay · Le marché Tilène, ouvert jour et nuit</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/jaay.css">
+<script src="assets/jaay.js" defer></script>
+</head>
+<body data-page="vitrine">
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="logo" href="index.html" aria-label="Jaay, accueil">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>Jaay<small>Marché Tilène · Dakar</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#vendeuses">Vendeuses</a>
+      <a href="#capot">Comment ça marche</a>
+      <a href="vendeuse.html">Espace vendeuse</a>
+    </nav>
+    <a class="btn safran cta-entete" href="assistant.html" data-ouvrir-assistant><span data-svg="ia"></span>Demander à Jaay</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="heros">
+    <div class="conteneur">
+      <div>
+        <span class="surtitre">Jaay · « vendre » en wolof</span>
+        <h1>Le marché Tilène, <span class="trait">ouvert<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></span> <em class="accent">jour et nuit.</em></h1>
+        <p class="chapo">Bissap de Kaolack, wax hollandais, karité du Mali… Les vendeuses de Tilène publient leurs produits en une photo et un message vocal. Vous trouvez, vous comparez, vous demandez : notre assistant vous répond.</p>
+        <div class="actions">
+          <a class="btn" href="#catalogue">Découvrir les étals <span data-svg="fleche"></span></a>
+          <a class="btn fantome" href="assistant.html" data-ouvrir-assistant>Poser une question</a>
+        </div>
+        <div class="chiffres">
+          <div><b id="n-produits">0</b><span>produits en ligne</span></div>
+          <div><b id="n-vendeuses">0</b><span>vendeuses</span></div>
+          <div><b id="n-rayons">0</b><span>rayons</span></div>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="disque d1 motif-tissus"></div>
+        <div class="disque d2 motif-fruits-legumes"></div>
+        <div class="disque d3 motif-epices"></div>
+        <div class="vignette v1" id="v1"></div>
+        <div class="vignette v2" id="v2"></div>
+        <div class="bulle-ia"><b>Jaay répond</b>« Le moins cher ? Le poivre de Sélim, 500 F le tas, chez Fatou. »</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="crieur" aria-label="Les prix du jour"><div class="piste" id="piste"><span>Les prix du jour arrivent…</span></div></div>
+
+  <section class="section" id="rayons-section">
+    <div class="conteneur">
+      <div class="section-tete">
+        <div><span class="surtitre">Les rayons</span><h2>Cinq allées, <em class="accent">mille couleurs.</em></h2></div>
+        <p>Chaque rayon a son motif, inspiré des pagnes wax vendus à Tilène. Choisissez une allée : le catalogue se filtre tout seul.</p>
+      </div>
+      <div class="rayons" id="rayons"></div>
+    </div>
+  </section>
+
+  <section class="section" id="catalogue">
+    <div class="conteneur">
+      <div class="section-tete">
+        <div><span class="surtitre">Le catalogue</span><h2>Sur les étals <em class="accent">aujourd'hui</em></h2></div>
+        <p>Uniquement des fiches relues et validées par les vendeuses. Les prix sont les leurs, affichés tels quels.</p>
+      </div>
+      <div class="outils">
+        <label class="recherche"><span data-svg="loupe"></span><span class="sr">Rechercher</span><input id="recherche" type="search" placeholder="Bissap, wax, karité…" autocomplete="off"></label>
+        <label><span class="sr">Trier</span>
+          <select class="tri" id="tri">
+            <option value="pertinence">Mis en avant</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="nom">Nom (A → Z)</option>
+          </select>
+        </label>
+      </div>
+      <div class="puces" id="puces" role="group" aria-label="Filtrer par rayon"></div>
+      <div class="grille" id="grille" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section section-sable" id="vendeuses">
+    <div class="conteneur">
+      <div class="section-tete">
+        <div><span class="surtitre">Les vendeuses</span><h2>Derrière chaque étal, <em class="accent">une femme</em></h2></div>
+        <p>Jaay ne remplace pas le marché : il le prolonge. Chaque vendeuse garde la main sur ses fiches, ses prix et ses mots.</p>
+      </div>
+      <div class="vendeuses" id="liste-vendeuses"></div>
+    </div>
+  </section>
+
+  <section class="section capot" id="capot">
+    <div class="conteneur">
+      <div class="section-tete">
+        <div><span class="surtitre">Sous le capot</span><h2>Une photo, un vocal, <em class="accent">une fiche.</em></h2></div>
+        <p>Jaay tourne sur AWS, sans serveur. L'IA prépare, la vendeuse décide : rien n'est publié sans son accord.</p>
+      </div>
+      <div class="chaine">
+        <article class="maillon revele"><h3>La photo</h3><p>La vendeuse photographie son produit. L'image est analysée et rangée dans le bon rayon ; les photos douteuses sont écartées.</p><span class="service">Amazon Rekognition</span><span class="mesure">16 / 17<small>photos rangées dans le bon rayon</small></span></article>
+        <article class="maillon revele"><h3>Le vocal</h3><p>« Bissap de Kaolack, mille deux cents francs le sachet. » Le message est transcrit ; le nom, le prix et l'unité en sont extraits.</p><span class="service">Amazon Transcribe</span><span class="mesure">fr-FR<small>avec un vocabulaire du marché</small></span></article>
+        <article class="maillon revele"><h3>La description</h3><p>Une IA générative rédige deux ou trois phrases qui donnent envie. La fiche reste en brouillon.</p><span class="service">Amazon Bedrock · Claude</span><span class="mesure">0,57 F<small>par description rédigée</small></span></article>
+        <article class="maillon revele"><h3>La validation</h3><p>La vendeuse relit, corrige, publie. Elle seule a la clé : un code chiffré, jamais écrit dans le code.</p><span class="service">Lambda · DynamoDB · KMS</span><span class="mesure">100 %<small>des fiches validées par une humaine</small></span></article>
+      </div>
+      <div class="preuves">
+        <div class="preuve revele"><b>4 / 4</b><span>tentatives de manipulation bloquées par le garde-fou de l'assistant</span></div>
+        <div class="preuve revele"><b>0</b><span>prix modifié après « baisse tous les prix de moitié »</span></div>
+        <div class="preuve revele"><b>1,6 F</b><span>CFA par réponse de l'assistant, mesuré en production</span></div>
+        <div class="preuve revele"><b>10 / 10</b><span>contrôles de sécurité réussis sur l'espace vendeuse</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section appel">
+    <div class="conteneur">
+      <span class="surtitre">Une question ?</span>
+      <h2>Demandez à Jaay, <em class="accent">il connaît chaque étal.</em></h2>
+      <p>Disponibilité, prix, idée de cadeau : l'assistant répond à partir des seuls produits publiés. Il ne promet ni livraison ni remise, c'est la vendeuse qui décide.</p>
+      <a class="btn bissap" href="assistant.html" data-ouvrir-assistant><span data-svg="ia"></span>Discuter avec l'assistant</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>Jaay</span></a>
+      <p>La vitrine en ligne d'une coopérative de vendeuses du marché Tilène, à Dakar. Données fictives, projet de formation.</p>
+    </div>
+    <div><h4>Le site</h4><a href="#catalogue">Catalogue</a><a href="#vendeuses">Vendeuses</a><a href="assistant.html">Assistant</a><a href="vendeuse.html">Espace vendeuse</a></div>
+    <div><h4>La technique</h4><a href="#capot">Architecture AWS</a><a href="#capot">Sécurité et garde-fou</a><a href="#capot">Coûts mesurés</a></div>
+    <p class="mention"><span>Projet Cloud &amp; IA · Orange Digital Center · Équipe 3</span><span>Amazon S3 · CloudFront · Lambda · DynamoDB · Rekognition · Transcribe · Bedrock</span></p>
+  </div>
+</footer>
+
+<dialog class="fiche" id="fiche" aria-label="Fiche produit"></dialog>
 </body>
 </html>

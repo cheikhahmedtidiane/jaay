@@ -1,12 +1,75 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws https://zjyylabelhde3oesj3kvekgkha0becep.lambda-url.us-east-1.on.aws; base-uri 'none'; form-action 'none'">
-<title>Jaay · Espace vendeuse</title><link rel="stylesheet" href="jaay7.css"><script src="jaay7.js" defer></script></head>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws https://4tragqz5nwnetmqz3fehog2nxu0qrdel.lambda-url.us-east-1.on.aws https://ixtuaovf2adc4cp6cdbe7wxgbe0yxacs.lambda-url.us-east-1.on.aws https://jaay-equipe3-medias-851844343568.s3.amazonaws.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16123a">
+<title>Jaay · Espace vendeuse</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/jaay.css">
+<script src="assets/jaay.js" defer></script>
+</head>
 <body data-page="vendeuse">
-<header><b>Jaay · Espace vendeuse</b><a href="index.html">Vitrine</a><a href="assistant.html">Assistant</a></header>
+<header class="entete defile">
+  <div class="conteneur">
+    <a class="logo" href="index.html" aria-label="Jaay, accueil"><img src="assets/logo.svg" alt="" width="40" height="40"><span>Jaay<small>Espace vendeuse</small></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html">Voir la vitrine</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="vendeuse.html" aria-current="page">Espace vendeuse</a>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
 <main>
-<div class="note">Aucun produit n'est publié sans votre accord. Jaay propose le rayon et une description ; vous relisez, corrigez, puis publiez.</div>
-<form id="connexion"><label><span>Code de l'espace vendeuse</span><input id="code" type="password" autocomplete="off" required></label><button>Entrer</button></form>
-<section id="espace" hidden><p><button id="deconnexion" class="sec" type="button">Se déconnecter</button></p><div id="liste"></div></section>
-<p id="etat" role="status"></p>
-</main></body></html>
+  <section class="porte" id="porte">
+    <div class="visuel motif-epices">
+      <blockquote>« Mon étal ferme à 19 h. Ma vitrine, jamais. »<cite>Awa · bissap et karité, allée B</cite></blockquote>
+    </div>
+    <div class="formulaire">
+      <form class="carte-connexion" id="connexion">
+        <span class="surtitre">Espace vendeuse</span>
+        <h1>Bienvenue au <em class="accent">marché.</em></h1>
+        <p>Entrez le code de la coopérative pour relire vos fiches, demander une description à l'IA et publier vos produits.</p>
+        <label class="champ"><span>Code de l'espace vendeuse</span><input id="code" type="password" autocomplete="off" required placeholder="XXXX-XXXX-XXXX"></label>
+        <button class="btn" type="submit">Entrer dans mon espace <span data-svg="fleche"></span></button>
+        <p class="message-etat" id="etat" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="tableau-bord" id="tableau" hidden>
+    <div class="conteneur">
+      <div class="tb-tete">
+        <div><span class="surtitre">Mon atelier</span><h1>Vos fiches, <em class="accent">vos règles.</em></h1></div>
+        <button class="btn fantome petit" id="deconnexion" type="button">Se déconnecter</button>
+      </div>
+      <div class="compteurs">
+        <button class="compteur" type="button" data-vue="brouillon"><b id="c-brouillon">0</b><span>À valider</span></button>
+        <button class="compteur" type="button" data-vue="publie"><b id="c-publie">0</b><span>En ligne</span></button>
+        <button class="compteur" type="button" data-vue="signale"><b id="c-signale">0</b><span>Écartés par la modération</span></button>
+      </div>
+      <div class="atelier">
+        <div class="produits-vendeuse" id="liste" aria-live="polite"></div>
+        <form class="depot" id="depot">
+          <span class="surtitre">Nouveau produit</span>
+          <h2>Une photo suffit</h2>
+          <p>Jaay reconnaît le produit, propose le rayon et prépare la fiche. Vous la validez ensuite.</p>
+          <div class="zone-photo" id="zone-photo" tabindex="0" role="button" aria-label="Choisir une photo">
+            <input type="file" id="photo" accept="image/jpeg">
+            <div id="apercu"><span data-svg="photo"></span><span>Glissez une photo ici ou cliquez</span></div>
+          </div>
+          <label class="champ"><span>Votre prénom</span><input id="d-vendeuse" maxlength="40" required placeholder="Awa"></label>
+          <label class="champ"><span>Produit</span><input id="d-produit" maxlength="80" required placeholder="Bissap séché de Kaolack"></label>
+          <label class="champ"><span>Unité</span><input id="d-unite" maxlength="20" placeholder="sachet, kg, pièce…"></label>
+          <button class="btn bissap" id="deposer" type="submit">Envoyer la photo <span data-svg="fleche"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
