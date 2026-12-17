@@ -1,0 +1,21 @@
+:root{--vert:#0f7a4a;--sable:#f6efe3;--encre:#1f2a24;--rouge:#b3261e;--or:#c98a12}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--sable);color:var(--encre)}
+header{background:var(--vert);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:1.25rem}header a{color:#fff;opacity:.9}main{max-width:820px;margin:0 auto;padding:20px}
+.note{background:#fff;border-left:4px solid var(--vert);padding:10px 14px;margin-bottom:16px}
+form label{display:block;margin:8px 0}form label span{display:block;font-size:.85rem;color:#555}
+input,select,textarea{width:100%;padding:9px;border:1px solid #c9c1b2;border-radius:8px;font:inherit;background:#fff}
+button{background:var(--vert);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+button.sec{background:#fff;color:var(--vert);border:1px solid var(--vert)}button:disabled{opacity:.6}
+.carte{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 3px #0002}
+.carte.signale{opacity:.75}.entete{display:flex;justify-content:space-between;gap:10px}
+.badge{font-size:.8rem;padding:2px 10px;border-radius:99px;background:#eee}.badge.brouillon{background:#fff1d6;color:#8a5a00}
+.badge.publie{background:#dff3e8;color:var(--vert)}.badge.signale{background:#fde2e0;color:var(--rouge)}
+.meta{font-size:.9rem;color:#555;margin:4px 0}.alerte{color:var(--rouge)}.desc{font-style:italic}
+.fiche{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fiche label:nth-last-of-type(1){grid-column:1/-1}
+.actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+#fil{background:#fff;border-radius:12px;padding:14px;height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bulle{max-width:80%;padding:9px 13px;border-radius:14px;white-space:pre-wrap}.bulle.jaay{background:#e8f4ee;align-self:flex-start}
+.bulle.client{background:var(--vert);color:#fff;align-self:flex-end}.bulle.erreur{background:#fde2e0}
+#question{display:flex;gap:8px;margin-top:10px}#question input{flex:1}
+@media(max-width:600px){.fiche{grid-template-columns:1fr}}

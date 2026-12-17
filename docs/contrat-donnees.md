@@ -22,7 +22,7 @@ s3://<compartiment-photos>/entrees/<id>/vocal.m4a
 |---|---|---|---|
 | `id` (clé de partition) | S | palier 4 | `a1b2c3…` |
 | `vendeuse` | S | palier 4 | `awa` |
-| `statut` | S | 4 / 5 / 7 | `brouillon` → `publie` (ou `signale`) |
+| `statut` | S | 4 / 5 / 7 | `brouillon` → `publie` (ou `signale`). **Seule `jaay-validation` écrit `publie`** |
 | `photo` | S | palier 4 | `entrees/<id>/photo.jpg` |
 | `rayon` | S | palier 5 | `fruits-legumes`, `epices`, `tissus`, `artisanat`, `cosmetiques` |
 | `etiquettes` | L | palier 5 | étiquettes Rekognition retenues + confiance |
@@ -34,6 +34,10 @@ s3://<compartiment-photos>/entrees/<id>/vocal.m4a
 | `prix` | N | palier 6 | `1000` (en F CFA) |
 | `unite` | S | palier 6 | `kg` |
 | `description` | S | palier 7 | texte rédigé par Bedrock, relu par la vendeuse |
+| `description_source` | S | palier 7 | `bedrock` tant que la vendeuse n'a pas publié |
+| `date_description` | S | palier 7 | horodatage ISO de la proposition Bedrock |
+| `date_publication` | S | palier 7 | horodatage ISO de la validation par la vendeuse |
+| `valide_par` | S | palier 7 | `vendeuse` (espace protégé par code) |
 
 ## Règle d'écriture
 
