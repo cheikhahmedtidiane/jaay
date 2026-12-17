@@ -110,9 +110,45 @@ function illustrationDe(p) {
   for (const [re, nom] of regles) if (re.test(n)) return nom;
   return RAYONS[p.rayon]?.illus || "etoile";
 }
+/* Photos réelles (prises par l'équipe, réencodées en WebP sans métadonnées) */
+const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/mangue/, null, "mangues"], [/wax|pagne/, null, "wax"],
+  [/panier|raphia/, null, "panier"], [/karite/, null, "karite"]];
+function photoDe(p) {
+  const n = sansAccent(p.produit || "");
+  for (const [oui, non, f] of PHOTOS) if (oui.test(n) && !(non && non.test(n))) return f;
+  return null;
+}
+function image(fichier, alt = "", classe = "") {
+  return el("img", { src: `assets/photos/${fichier}.webp`, alt, class: classe || undefined, loading: "lazy", decoding: "async" });
+}
 function visuel(p, classe = "illus") {
-  return el("div", { class: `${classe} motif-${RAYONS[p.rayon] ? p.rayon : "epices"}` },
+  const rayon = RAYONS[p.rayon] ? p.rayon : "epices";
+  const f = photoDe(p);
+  if (f) return el("div", { class: `${classe} photo motif-${rayon}` }, el("div", { class: "cadre" }, image(f, p.produit || "")));
+  // Pas encore de photo : ambiance du rayon + illustration
+  return el("div", { class: `${classe} ambiance motif-${rayon}` },
+    el("div", { class: "cadre" }, image(`rayon-${rayon}`)),
     el("div", { class: "medaillon" }, svg(illustrationDe(p))));
+}
+
+/* ---------- Thème clair / sombre ---------- */
+function bascule() {
+  const b = $("#theme"); if (!b) return;
+  const maj = () => {
+    const sombre = document.documentElement.dataset.theme === "dark";
+    b.setAttribute("aria-pressed", String(sombre));
+    b.setAttribute("aria-label", sombre ? "Passer en mode clair" : "Passer en mode sombre");
+    b.title = b.getAttribute("aria-label");
+    const meta = $('meta[name="theme-color"]'); if (meta) meta.content = sombre ? "#0f0d24" : "#fbf6ec";
+  };
+  b.addEventListener("click", () => {
+    const suivant = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.classList.add("transition-theme");
+    document.documentElement.dataset.theme = suivant;
+    try { localStorage.setItem("jaay-theme", suivant); } catch {}
+    maj(); setTimeout(() => document.documentElement.classList.remove("transition-theme"), 500);
+  });
+  maj();
 }
 
 /* ---------- Comportements communs ---------- */
@@ -232,12 +268,29 @@ async function vitrine() {
   compter($("#n-rayons"), rayonsActifs.size);
 
   // Collage du héros : deux vrais produits
-  const vitrines = [...produits].sort((a, b) => b.prix - a.prix);
-  [["#v1", vitrines[Math.floor(vitrines.length / 2)]], ["#v2", vitrines[0]]].forEach(([sel, p]) => {
+  const vitrines = [...produits].sort((a, b) => !!photoDe(b) - !!photoDe(a) || b.prix - a.prix);
+  [["#v1", vitrines[1]], ["#v2", vitrines[0]]].forEach(([sel, p]) => {
     const v = $(sel); if (!v || !p) return;
     v.replaceChildren(visuel(p), el("p", { text: p.produit }), el("p", { class: "prix-mini", text: prixF(p.prix) + " / " + (p.unite || "pièce") }));
     v.addEventListener("click", () => ouvrirFiche(p));
   });
+
+  // Bannière « À la une » : un produit avec photo, qui change à chaque visite
+  const une = $("#une");
+  const avecPhoto = produits.filter(photoDe);
+  if (une && avecPhoto.length) {
+    const p = avecPhoto[Math.floor(Math.random() * avecPhoto.length)];
+    une.replaceChildren(image(photoDe(p), p.produit, "fond"),
+      el("div", { class: "texte-une" },
+        el("span", { class: "surtitre", text: "À la une aujourd'hui" }),
+        el("h3", { text: p.produit }),
+        el("p", { text: (p.description || "").split(/(?<=\.)\s/)[0] }),
+        el("div", { class: "bas-une" },
+          el("span", { class: "prix-une" }, prixF(p.prix), el("small", { text: " / " + (p.unite || "pièce") })),
+          el("button", { class: "btn safran", type: "button", onclick: () => ouvrirFiche(p) }, "Voir la fiche", svg("fleche")),
+          el("span", { class: "vendeuse-mini" }, avatar(p.vendeuse), "chez " + (p.vendeuse || "une vendeuse")))));
+    une.hidden = false;
+  }
 
   // Le crieur : bandeau défilant des prix
   const piste = $("#piste");
@@ -251,6 +304,7 @@ async function vitrine() {
   zoneRayons.replaceChildren(...Object.entries(RAYONS).map(([cle, r], i) => {
     const n = produits.filter(p => p.rayon === cle).length;
     const b = el("button", { class: `rayon motif-${cle} revele`, type: "button" },
+      image(`rayon-${cle}`, "", "fond-rayon"),
       el("span", { class: "illus-rayon" }, svg(r.illus)),
       el("span", {}, el("h3", { text: r.nom }), el("small", { text: n ? `${n} produit${n > 1 ? "s" : ""} · ${r.accroche}` : r.accroche })));
     b.style.setProperty("--d", i * 0.07 + "s");
@@ -484,7 +538,7 @@ function espaceVendeuse() {
 
 /* ---------- Démarrage ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  enteteVivant();
+  enteteVivant(); bascule();
   $$("[data-svg]").forEach(n => n.replaceWith(svg(n.dataset.svg)));
   const page = document.body.dataset.page;
   if (page === "vitrine") vitrine();
