@@ -44,7 +44,7 @@ footer{background:var(--vert);color:#d7e8dc;text-align:center;padding:1.5rem 1re
 <footer>Jaay (« vendre » en wolof) · Coopérative fictive des vendeuses du marché Tilène, Dakar · Projet de formation Orange Digital Center</footer>
 <script>
 // Adresses des fonctions Lambda de l'équipe (laisser vide = mode démonstration)
-const CONFIG={URL_DEPOT:"https://z5k3pnnrn4mrmsaqwdecralyai0ouphk.lambda-url.us-east-1.on.aws/",URL_PRODUITS:"https://m2ss3kh2ujgww5id333lduoume0gmhmv.lambda-url.us-east-1.on.aws/"};
+const CONFIG={URL_DEPOT:"https://z5k3pnnrn4mrmsaqwdecralyai0ouphk.lambda-url.us-east-1.on.aws/",URL_PRODUITS:""};
 const CATS={fruits:["🥭","Fruits et légumes"],epices:["🌶️","Épices et infusions"],tissus:["🧵","Tissus"],artisanat:["🧺","Artisanat"],cosmetiques:["🧴","Cosmétiques"]};
 // Données fictives de démonstration (la liste réelle viendra de DynamoDB)
 const P=[
@@ -60,8 +60,8 @@ const P=[
 {id:10,nom:"Bissap en poudre",prix:1800,u:"sachet",cat:"epices",v:"Awa",d:"Brouillon en attente de validation.",e:"🌺",s:"brouillon",pop:0}];
 const VEND=["Awa","Fatou","Mariama","Khady"],MOI="Awa";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const F=n=>n.toLocaleString("fr-FR")+" FCFA",PX=p=>p.prix?F(p.prix):"Prix bientôt",pub=()=>P.filter(p=>p.s==="publié");
-const carte=p=>`<a class="carte" href="#produit-${p.id}"><div class="vis c-${p.cat}">${p.e}</div><div class="info"><h3>${esc(p.nom)}</h3><div class="prix">${PX(p)} <span class="pt">/ ${esc(p.u)}</span></div><div class="pt">${CATS[p.cat][1]} · ${esc(p.v)}</div></div></a>`;
+const F=n=>n.toLocaleString("fr-FR")+" FCFA",pub=()=>P.filter(p=>p.s==="publié");
+const carte=p=>`<a class="carte" href="#produit-${p.id}"><div class="vis c-${p.cat}">${p.e}</div><div class="info"><h3>${esc(p.nom)}</h3><div class="prix">${F(p.prix)} <span class="pt">/ ${esc(p.u)}</span></div><div class="pt">${CATS[p.cat][1]} · ${esc(p.v)}</div></div></a>`;
 let Q={q:"",cat:"",max:"",tri:"pop"},ASK="";
 
 const V={
@@ -72,31 +72,30 @@ accueil:()=>`<section class="hero"><h1>Le marché de Tilène, à portée de main
 <h2>Comment fonctionne Jaay ?</h2><div class="etapes"><div class="etape"><i>1</i><h3>La vendeuse photographie</h3>Une photo du produit et un message vocal avec son prix.</div><div class="etape"><i>2</i><h3>Jaay prépare la fiche</h3>La fiche est créée en brouillon, puis la vendeuse la valide.</div><div class="etape"><i>3</i><h3>Les clients découvrent</h3>Seuls les produits validés apparaissent au catalogue.</div></div></div>`,
 catalogue:()=>`<div class="w"><h2>Catalogue</h2><div class="filtres"><input id="cq" placeholder="Rechercher..." value="${esc(Q.q)}"><select id="cc"><option value="">Toutes catégories</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}"${Q.cat===k?" selected":""}>${c[1]}</option>`).join("")}</select><input id="cm" type="number" min="0" placeholder="Prix max (FCFA)" value="${Q.max}"><select id="ct"><option value="pop">Popularité</option><option value="asc"${Q.tri==="asc"?" selected":""}>Prix croissant</option><option value="desc"${Q.tri==="desc"?" selected":""}>Prix décroissant</option></select></div><div class="grille" id="lg"></div></div>`,
 produit:id=>{const p=P.find(x=>x.id==id&&x.s==="publié");if(!p)return`<div class="w"><h2>Produit introuvable</h2><a class="btn v" href="#catalogue">Retour au catalogue</a></div>`;
-return`<div class="w"><a href="#catalogue">← Catalogue</a><div class="det"><div class="vis c-${p.cat}">${p.e}</div><div><h2>${esc(p.nom)}</h2><div class="prix" style="font-size:1.6rem">${PX(p)} <span class="pt">/ ${esc(p.u)}</span></div><p>${esc(p.d)}</p><p><span class="tag">${CATS[p.cat][1]}</span> Vendu par <b>${esc(p.v)}</b></p><a class="btn" href="#assistant" data-ask="Parlez-moi de : ${esc(p.nom)}">Poser une question à l'assistant</a></div></div></div>`},
+return`<div class="w"><a href="#catalogue">← Catalogue</a><div class="det"><div class="vis c-${p.cat}">${p.e}</div><div><h2>${esc(p.nom)}</h2><div class="prix" style="font-size:1.6rem">${F(p.prix)} <span class="pt">/ ${esc(p.u)}</span></div><p>${esc(p.d)}</p><p><span class="tag">${CATS[p.cat][1]}</span> Vendu par <b>${esc(p.v)}</b></p><a class="btn" href="#assistant" data-ask="Parlez-moi de : ${esc(p.nom)}">Poser une question à l'assistant</a></div></div></div>`},
 vendeuse:()=>`<div class="w"><h2>Espace vendeuse · ${MOI}</h2><div class="note">Aucun produit n'est publié sans votre validation.</div><h3>Mes produits</h3><div id="mes"></div>
 <h3>Ajouter un produit</h3><form class="f" id="af"><label>Photo (.jpg)</label><input type="file" id="ph" accept="image/jpeg"><label>Message vocal (.m4a)</label><input type="file" id="vo" accept=".m4a,audio/mp4"><div class="note">Reconnaissance automatique du produit et du prix (Rekognition, Transcribe) : pas encore branchée. Saisissez les informations à la main.</div><label>Nom</label><input id="an" required><label>Prix (FCFA)</label><input id="ap" type="number" min="0" required><label>Unité</label><input id="au" value="kg"><label>Catégorie</label><select id="ac">${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[1]}</option>`).join("")}</select><button class="btn v" id="ab" style="margin-top:1rem">Enregistrer en brouillon</button><div id="st" role="status" style="margin-top:.6rem"></div></form></div>`,
 assistant:()=>`<div class="w"><h2>Assistant Jaay</h2><div class="note">Démonstration : recherche simple dans les produits publiés. Amazon Bedrock n'est pas encore branché.</div><div id="chat"></div><form class="cf" id="cf"><input id="ci" placeholder="Ex : Avez-vous du bissap à moins de 1500 FCFA ?"><button class="btn">Envoyer</button></form></div>`};
 
 function liste(){let l=pub().filter(p=>(!Q.cat||p.cat===Q.cat)&&(!Q.max||p.prix<=+Q.max)&&(p.nom+p.v+p.d).toLowerCase().includes(Q.q.toLowerCase()));
 l.sort((a,b)=>Q.tri==="asc"?a.prix-b.prix:Q.tri==="desc"?b.prix-a.prix:b.pop-a.pop);$("#lg").innerHTML=l.length?l.map(carte).join(""):"<p>Aucun produit ne correspond à votre recherche.</p>"}
-function mes(){const l=P.filter(p=>p.v===MOI);$("#mes").innerHTML=l.map(p=>`<div class="ligne"><div class="vis c-${p.cat}">${p.e}</div><div class="g"><b>${esc(p.nom)}</b><div class="pt">${PX(p)} / ${esc(p.u)}</div></div><span class="tag ${p.s==="publié"?"pub":"bro"}">${p.s}</span>${p.s==="brouillon"?`<button class="btn v" data-val="${p.id}">Valider et publier</button>`:""}</div>`).join("")||"<p>Aucun produit.</p>";
+function mes(){const l=P.filter(p=>p.v===MOI);$("#mes").innerHTML=l.map(p=>`<div class="ligne"><div class="vis c-${p.cat}">${p.e}</div><div class="g"><b>${esc(p.nom)}</b><div class="pt">${F(p.prix)} / ${esc(p.u)}</div></div><span class="tag ${p.s==="publié"?"pub":"bro"}">${p.s}</span>${p.s==="brouillon"?`<button class="btn v" data-val="${p.id}">Valider et publier</button>`:""}</div>`).join("")||"<p>Aucun produit.</p>";
 document.querySelectorAll("[data-val]").forEach(b=>b.onclick=()=>{P.find(p=>p.id==b.dataset.val).s="publié";mes()})}
 function bulle(t,c){const d=document.createElement("div");d.className="b "+c;d.textContent=t;$("#chat").append(d);$("#chat").scrollTop=1e9}
 function repondre(q){const n=q.toLowerCase(),m=n.match(/(\d[\d\s]*)\s*(fcfa|f|cfa)?/),max=m?+m[1].replace(/\s/g,""):null;
 const mots=n.replace(/[^a-zàâçéèêëîïôùûü ]/g," ").split(/\s+/).filter(w=>w.length>3&&!["avez","vous","quel","quelles","quels","moins","disponibles","vend","est-ce","dans","pour","parlez","moi"].includes(w));
 let r=pub().filter(p=>mots.some(w=>(p.nom+" "+p.v+" "+CATS[p.cat][1]).toLowerCase().includes(w.replace(/s$/,""))));if(max)r=r.filter(p=>p.prix<=max);
-return r.length?"Voici ce que j'ai trouvé dans le catalogue publié :\n"+r.map(p=>`• ${p.nom} : ${PX(p)} / ${p.u} (${p.v})`).join("\n"):"Je n'ai trouvé aucun produit publié qui corresponde. Je ne réponds qu'à partir du catalogue."}
+return r.length?"Voici ce que j'ai trouvé dans le catalogue publié :\n"+r.map(p=>`• ${p.nom} : ${F(p.prix)} / ${p.u} (${p.v})`).join("\n"):"Je n'ai trouvé aucun produit publié qui corresponde. Je ne réponds qu'à partir du catalogue."}
 
-async function ajouter(e){e.preventDefault();const st=$("#st"),ph=$("#ph").files[0];let d;$("#ab").disabled=true;
-try{if(ph&&CONFIG.URL_DEPOT){st.textContent="Envoi de la photo...";const r=await fetch(CONFIG.URL_DEPOT);if(!r.ok)throw new Error("fonction photo (HTTP "+r.status+")");d=await r.json();
+async function ajouter(e){e.preventDefault();const st=$("#st"),ph=$("#ph").files[0];$("#ab").disabled=true;
+try{if(ph&&CONFIG.URL_DEPOT){st.textContent="Envoi de la photo...";const r=await fetch(CONFIG.URL_DEPOT);if(!r.ok)throw new Error("fonction photo (HTTP "+r.status+")");const d=await r.json();
 const rp=await fetch(d.url,{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:ph});if(!rp.ok)throw new Error("photo refusée (HTTP "+rp.status+")");st.textContent="Photo envoyée : "+d.key}
 else st.textContent=ph?"Mode démonstration : photo non envoyée.":"";
-if(d&&CONFIG.URL_PRODUITS){st.textContent+=" Enregistrement du produit...";const rc=await fetch(CONFIG.URL_PRODUITS,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:d.id,vendeuse:MOI,photo:d.key,produit:$("#an").value,rayon:$("#ac").value==="fruits"?"fruits-legumes":$("#ac").value,unite:$("#au").value||"pièce",statut:"brouillon"})});if(!rc.ok)throw new Error("fonction produits (HTTP "+rc.status+")")}
-P.push({id:d?d.id:Date.now(),nom:$("#an").value,prix:+$("#ap").value,u:$("#au").value||"pièce",cat:$("#ac").value,v:MOI,d:"Fiche en brouillon.",e:CATS[$("#ac").value][0],s:"brouillon",pop:0});
+P.push({id:Date.now(),nom:$("#an").value,prix:+$("#ap").value,u:$("#au").value||"pièce",cat:$("#ac").value,v:MOI,d:"Fiche en brouillon.",e:CATS[$("#ac").value][0],s:"brouillon",pop:0});
 st.className="ok";st.textContent+=" Fiche enregistrée en brouillon : validez-la ci-dessus pour la publier.";mes();e.target.reset()}
 catch(x){st.className="er";st.textContent="Erreur : "+x.message}finally{$("#ab").disabled=false}}
 
-function route(){const h=location.hash.slice(1)||"accueil",pg=h.split("-")[0],id=h.slice(pg.length+1),m=$("#m");
+function route(){const h=location.hash.slice(1)||"accueil",[pg,id]=h.split("-"),m=$("#m");
 m.innerHTML=(V[pg]||V.accueil)(id);m.style.animation="none";m.offsetHeight;m.style.animation="";scrollTo(0,0);
 document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===pg));
 document.querySelectorAll("[data-cat]").forEach(a=>a.onclick=()=>{Q={q:"",cat:a.dataset.cat,max:"",tri:"pop"}});
@@ -107,8 +106,5 @@ if(pg==="assistant"){bulle("Bonjour ! Je réponds aux questions sur les produits
 $("#cf").onsubmit=e=>{e.preventDefault();const q=$("#ci").value.trim();if(!q)return;bulle(q,"u");bulle(repondre(q),"a");$("#ci").value=""};
 if(ASK){$("#ci").value=ASK;ASK="";$("#cf").requestSubmit()}}}
 $("#rf").onsubmit=e=>{e.preventDefault();Q={q:$("#rq").value,cat:"",max:"",tri:"pop"};location.hash==="#catalogue"?route():location.hash="catalogue"};
-addEventListener("hashchange",route);
-// Si la fonction produits est branchée, la liste réelle remplace les exemples (GET)
-(async()=>{if(CONFIG.URL_PRODUITS){try{const r=await fetch(CONFIG.URL_PRODUITS);if(r.ok){const j=await r.json(),l=Array.isArray(j)?j:j.produits||[];
-P.push(...l.map(x=>{const c=x.rayon==="fruits-legumes"?"fruits":CATS[x.rayon]?x.rayon:"fruits";return{id:x.id,nom:x.produit||"Produit",prix:+x.prix||0,u:x.unite||"pièce",cat:c,v:x.vendeuse||"",d:x.description||"",e:CATS[c][0],s:/^publi/.test(x.statut||"")?"publié":"brouillon",pop:0}}))}}catch(e){}}route()})();
+addEventListener("hashchange",route);route();
 </script></body></html>
