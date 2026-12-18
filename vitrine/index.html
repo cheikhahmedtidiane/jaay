@@ -1,8 +1,110 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="utf-8"><title>Jaay</title></head>
-<body>
-  <h1>Jaay - vitrine (S3 + CloudFront)</h1>
-  <p>Cette page est servie sans serveur.</p>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaay - Le marché de Tilène, à portée de main</title>
+<style>
+:root{--or:#e8751a;--vert:#14532d;--creme:#faf5ea;--beige:#eadfc8;--txt:#2b2118;--gris:#6f6556}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--creme);color:var(--txt);line-height:1.5}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:var(--vert);color:#fff;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;padding:.7rem 1.2rem}
+.logo{font-size:1.6rem;font-weight:800;letter-spacing:.08em}.logo b{color:var(--or)}
+nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{opacity:.85;padding:.2rem 0;border-bottom:2px solid transparent}nav a:hover,nav a.on{opacity:1;border-color:var(--or)}
+.rech{margin-left:auto;display:flex}.rech input{padding:.45rem .8rem;border:0;border-radius:20px 0 0 20px;min-width:150px}.rech button{border:0;background:var(--or);color:#fff;border-radius:0 20px 20px 0;padding:0 .9rem}
+main{min-height:70vh;animation:ap .4s}@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.w{max-width:1050px;margin:0 auto;padding:1.5rem 1.2rem}
+.hero{background:linear-gradient(135deg,var(--vert),#1f7a46 55%,var(--or));color:#fff;padding:4rem 1.2rem;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:0 0 .6rem}.hero p{max-width:620px;margin:0 auto 1.5rem;font-size:1.15rem;opacity:.95}
+.btn{display:inline-block;background:var(--or);color:#fff;border:0;border-radius:30px;padding:.7rem 1.6rem;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.btn.v{background:var(--vert)}.btn:disabled{opacity:.5}
+h2{color:var(--vert);margin:1.6rem 0 .8rem}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.cat{background:var(--beige);border-radius:14px;padding:1rem;text-align:center;font-weight:600;transition:.2s}.cat:hover{background:var(--or);color:#fff;transform:translateY(-3px)}.cat span{display:block;font-size:2rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.carte{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(60,40,10,.1);transition:.25s;display:block}.carte:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(60,40,10,.18)}
+.vis{height:130px;display:flex;align-items:center;justify-content:center;font-size:3.6rem}
+.c-fruits{background:linear-gradient(135deg,#ffd27a,#f7a23b)}.c-epices{background:linear-gradient(135deg,#f6b08a,#d9542b)}.c-tissus{background:linear-gradient(135deg,#8fd1a5,#2e8a57)}.c-artisanat{background:linear-gradient(135deg,#e6cfa4,#b88a4a)}.c-cosmetiques{background:linear-gradient(135deg,#f5c6d6,#c9798f)}
+.info{padding:.8rem}.info h3{margin:0 0 .2rem;font-size:1.05rem}.prix{color:var(--or);font-weight:800}.pt{font-size:.85rem;color:var(--gris)}
+.tag{display:inline-block;font-size:.75rem;background:var(--beige);border-radius:10px;padding:.1rem .6rem}.tag.pub{background:#cfe9d7;color:var(--vert)}.tag.bro{background:#ffe2c2;color:#a04a00}
+.filtres{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}.filtres input,.filtres select,.f input,.f select{padding:.5rem;border:1px solid #cdbfa3;border-radius:8px;font:inherit;background:#fff}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.etape,.vend{background:#fff;border-radius:14px;padding:1.1rem;box-shadow:0 2px 8px rgba(60,40,10,.08)}
+.etape i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font-style:normal;font-weight:700}
+.av{width:54px;height:54px;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:700;margin-bottom:.5rem}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.det .vis{height:300px;border-radius:16px;font-size:8rem}@media(max-width:700px){.det{grid-template-columns:1fr}}
+.f{background:#fff;border-radius:14px;padding:1.2rem;box-shadow:0 2px 8px rgba(60,40,10,.08)}.f label{display:block;margin:.6rem 0 .2rem;font-weight:600}.f input,.f select{width:100%}
+.note{background:#fff4e0;border:1px solid #f0d9a8;border-radius:8px;padding:.5rem .8rem;font-size:.9rem;margin:.6rem 0}
+.ligne{display:flex;gap:.8rem;align-items:center;background:#fff;border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem;flex-wrap:wrap}.ligne .vis{width:56px;height:56px;font-size:1.8rem;border-radius:10px}.ligne div.g{flex:1;min-width:140px}
+#chat{background:#fff;border-radius:14px;padding:1rem;height:340px;overflow:auto;box-shadow:0 2px 8px rgba(60,40,10,.08)}
+.b{max-width:80%;padding:.5rem .9rem;border-radius:16px;margin:.4rem 0;white-space:pre-line}.b.u{background:var(--or);color:#fff;margin-left:auto;border-bottom-right-radius:4px}.b.a{background:var(--beige);border-bottom-left-radius:4px}
+.cf{display:flex;gap:.5rem;margin-top:.6rem}.cf input{flex:1;padding:.6rem;border:1px solid #cdbfa3;border-radius:20px}
+footer{background:var(--vert);color:#d7e8dc;text-align:center;padding:1.5rem 1rem;font-size:.9rem}.ok{color:var(--vert)}.er{color:#b00020}
+</style></head><body>
+<header><a class="logo" href="#accueil">JAA<b>Y</b></a>
+<nav><a href="#accueil" data-p="accueil">Accueil</a><a href="#catalogue" data-p="catalogue">Catalogue</a><a href="#vendeuse" data-p="vendeuse">Espace vendeuse</a><a href="#assistant" data-p="assistant">Assistant</a></nav>
+<form class="rech" id="rf"><input id="rq" placeholder="Rechercher un produit" aria-label="Rechercher"><button>🔍</button></form></header>
+<main id="m"></main>
+<footer>Jaay (« vendre » en wolof) · Coopérative fictive des vendeuses du marché Tilène, Dakar · Projet de formation Orange Digital Center</footer>
+<script>
+// Adresses des fonctions Lambda de l'équipe (laisser vide = mode démonstration)
+const CONFIG={URL_DEPOT:"https://z5k3pnnrn4mrmsaqwdecralyai0ouphk.lambda-url.us-east-1.on.aws/",URL_PRODUITS:""};
+const CATS={fruits:["🥭","Fruits et légumes"],epices:["🌶️","Épices et infusions"],tissus:["🧵","Tissus"],artisanat:["🧺","Artisanat"],cosmetiques:["🧴","Cosmétiques"]};
+// Données fictives de démonstration (la liste réelle viendra de DynamoDB)
+const P=[
+{id:1,nom:"Bissap séché",prix:1200,u:"sachet 250 g",cat:"epices",v:"Awa",d:"Fleurs d'hibiscus séchées pour un bissap rouge et acidulé.",e:"🌺",s:"publié",pop:9},
+{id:2,nom:"Mangues de Casamance",prix:1500,u:"kg",cat:"fruits",v:"Awa",d:"Mangues mûres, sucrées et juteuses.",e:"🥭",s:"publié",pop:10},
+{id:3,nom:"Ditakh",prix:1000,u:"kg",cat:"fruits",v:"Fatou",d:"Fruit du ditakh, frais, idéal en jus ou en dessert.",e:"🍏",s:"publié",pop:6},
+{id:4,nom:"Pain de singe (bouye)",prix:800,u:"sachet",cat:"fruits",v:"Fatou",d:"Poudre de bouye pour jus et bouillies.",e:"🥥",s:"publié",pop:7},
+{id:5,nom:"Mélange d'épices",prix:600,u:"sachet",cat:"epices",v:"Fatou",d:"Piment, poivre et clou de girofle moulus.",e:"🌶️",s:"publié",pop:5},
+{id:6,nom:"Tissu wax",prix:15000,u:"lot de 6 yards",cat:"tissus",v:"Mariama",d:"Wax aux motifs vifs, coton épais.",e:"🧵",s:"publié",pop:8},
+{id:7,nom:"Thiouraye",prix:2500,u:"pièce",cat:"cosmetiques",v:"Mariama",d:"Encens parfumé traditionnel.",e:"🪔",s:"publié",pop:6},
+{id:8,nom:"Panier en raphia",prix:7000,u:"pièce",cat:"artisanat",v:"Khady",d:"Panier tressé à la main.",e:"🧺",s:"publié",pop:4},
+{id:9,nom:"Beurre de karité",prix:2000,u:"pot",cat:"cosmetiques",v:"Khady",d:"Beurre de karité pur pour peau et cheveux.",e:"🧴",s:"publié",pop:7},
+{id:10,nom:"Bissap en poudre",prix:1800,u:"sachet",cat:"epices",v:"Awa",d:"Brouillon en attente de validation.",e:"🌺",s:"brouillon",pop:0}];
+const VEND=["Awa","Fatou","Mariama","Khady"],MOI="Awa";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=n=>n.toLocaleString("fr-FR")+" FCFA",pub=()=>P.filter(p=>p.s==="publié");
+const carte=p=>`<a class="carte" href="#produit-${p.id}"><div class="vis c-${p.cat}">${p.e}</div><div class="info"><h3>${esc(p.nom)}</h3><div class="prix">${F(p.prix)} <span class="pt">/ ${esc(p.u)}</span></div><div class="pt">${CATS[p.cat][1]} · ${esc(p.v)}</div></div></a>`;
+let Q={q:"",cat:"",max:"",tri:"pop"},ASK="";
+
+const V={
+accueil:()=>`<section class="hero"><h1>Le marché de Tilène, à portée de main</h1><p>Jaay réunit 40 vendeuses du marché Tilène : découvrez leurs produits, leurs prix et posez vos questions à notre assistant.</p><a class="btn" href="#catalogue">Découvrir les produits</a></section>
+<div class="w"><h2>Catégories</h2><div class="cats">${Object.entries(CATS).map(([k,c])=>`<a class="cat" href="#catalogue" data-cat="${k}"><span>${c[0]}</span>${c[1]}</a>`).join("")}</div>
+<h2>Produits populaires</h2><div class="grille">${pub().sort((a,b)=>b.pop-a.pop).slice(0,4).map(carte).join("")}</div>
+<h2>Nos vendeuses</h2><div class="etapes">${VEND.map(n=>`<div class="vend"><div class="av">${n[0]}</div><b>${n}</b><div class="pt">${pub().filter(p=>p.v===n).length} produits publiés</div></div>`).join("")}</div>
+<h2>Comment fonctionne Jaay ?</h2><div class="etapes"><div class="etape"><i>1</i><h3>La vendeuse photographie</h3>Une photo du produit et un message vocal avec son prix.</div><div class="etape"><i>2</i><h3>Jaay prépare la fiche</h3>La fiche est créée en brouillon, puis la vendeuse la valide.</div><div class="etape"><i>3</i><h3>Les clients découvrent</h3>Seuls les produits validés apparaissent au catalogue.</div></div></div>`,
+catalogue:()=>`<div class="w"><h2>Catalogue</h2><div class="filtres"><input id="cq" placeholder="Rechercher..." value="${esc(Q.q)}"><select id="cc"><option value="">Toutes catégories</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}"${Q.cat===k?" selected":""}>${c[1]}</option>`).join("")}</select><input id="cm" type="number" min="0" placeholder="Prix max (FCFA)" value="${Q.max}"><select id="ct"><option value="pop">Popularité</option><option value="asc"${Q.tri==="asc"?" selected":""}>Prix croissant</option><option value="desc"${Q.tri==="desc"?" selected":""}>Prix décroissant</option></select></div><div class="grille" id="lg"></div></div>`,
+produit:id=>{const p=P.find(x=>x.id==id&&x.s==="publié");if(!p)return`<div class="w"><h2>Produit introuvable</h2><a class="btn v" href="#catalogue">Retour au catalogue</a></div>`;
+return`<div class="w"><a href="#catalogue">← Catalogue</a><div class="det"><div class="vis c-${p.cat}">${p.e}</div><div><h2>${esc(p.nom)}</h2><div class="prix" style="font-size:1.6rem">${F(p.prix)} <span class="pt">/ ${esc(p.u)}</span></div><p>${esc(p.d)}</p><p><span class="tag">${CATS[p.cat][1]}</span> Vendu par <b>${esc(p.v)}</b></p><a class="btn" href="#assistant" data-ask="Parlez-moi de : ${esc(p.nom)}">Poser une question à l'assistant</a></div></div></div>`},
+vendeuse:()=>`<div class="w"><h2>Espace vendeuse · ${MOI}</h2><div class="note">Aucun produit n'est publié sans votre validation.</div><h3>Mes produits</h3><div id="mes"></div>
+<h3>Ajouter un produit</h3><form class="f" id="af"><label>Photo (.jpg)</label><input type="file" id="ph" accept="image/jpeg"><label>Message vocal (.m4a)</label><input type="file" id="vo" accept=".m4a,audio/mp4"><div class="note">Reconnaissance automatique du produit et du prix (Rekognition, Transcribe) : pas encore branchée. Saisissez les informations à la main.</div><label>Nom</label><input id="an" required><label>Prix (FCFA)</label><input id="ap" type="number" min="0" required><label>Unité</label><input id="au" value="kg"><label>Catégorie</label><select id="ac">${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[1]}</option>`).join("")}</select><button class="btn v" id="ab" style="margin-top:1rem">Enregistrer en brouillon</button><div id="st" role="status" style="margin-top:.6rem"></div></form></div>`,
+assistant:()=>`<div class="w"><h2>Assistant Jaay</h2><div class="note">Démonstration : recherche simple dans les produits publiés. Amazon Bedrock n'est pas encore branché.</div><div id="chat"></div><form class="cf" id="cf"><input id="ci" placeholder="Ex : Avez-vous du bissap à moins de 1500 FCFA ?"><button class="btn">Envoyer</button></form></div>`};
+
+function liste(){let l=pub().filter(p=>(!Q.cat||p.cat===Q.cat)&&(!Q.max||p.prix<=+Q.max)&&(p.nom+p.v+p.d).toLowerCase().includes(Q.q.toLowerCase()));
+l.sort((a,b)=>Q.tri==="asc"?a.prix-b.prix:Q.tri==="desc"?b.prix-a.prix:b.pop-a.pop);$("#lg").innerHTML=l.length?l.map(carte).join(""):"<p>Aucun produit ne correspond à votre recherche.</p>"}
+function mes(){const l=P.filter(p=>p.v===MOI);$("#mes").innerHTML=l.map(p=>`<div class="ligne"><div class="vis c-${p.cat}">${p.e}</div><div class="g"><b>${esc(p.nom)}</b><div class="pt">${F(p.prix)} / ${esc(p.u)}</div></div><span class="tag ${p.s==="publié"?"pub":"bro"}">${p.s}</span>${p.s==="brouillon"?`<button class="btn v" data-val="${p.id}">Valider et publier</button>`:""}</div>`).join("")||"<p>Aucun produit.</p>";
+document.querySelectorAll("[data-val]").forEach(b=>b.onclick=()=>{P.find(p=>p.id==b.dataset.val).s="publié";mes()})}
+function bulle(t,c){const d=document.createElement("div");d.className="b "+c;d.textContent=t;$("#chat").append(d);$("#chat").scrollTop=1e9}
+function repondre(q){const n=q.toLowerCase(),m=n.match(/(\d[\d\s]*)\s*(fcfa|f|cfa)?/),max=m?+m[1].replace(/\s/g,""):null;
+const mots=n.replace(/[^a-zàâçéèêëîïôùûü ]/g," ").split(/\s+/).filter(w=>w.length>3&&!["avez","vous","quel","quelles","quels","moins","disponibles","vend","est-ce","dans","pour","parlez","moi"].includes(w));
+let r=pub().filter(p=>mots.some(w=>(p.nom+" "+p.v+" "+CATS[p.cat][1]).toLowerCase().includes(w.replace(/s$/,""))));if(max)r=r.filter(p=>p.prix<=max);
+return r.length?"Voici ce que j'ai trouvé dans le catalogue publié :\n"+r.map(p=>`• ${p.nom} : ${F(p.prix)} / ${p.u} (${p.v})`).join("\n"):"Je n'ai trouvé aucun produit publié qui corresponde. Je ne réponds qu'à partir du catalogue."}
+
+async function ajouter(e){e.preventDefault();const st=$("#st"),ph=$("#ph").files[0];$("#ab").disabled=true;
+try{if(ph&&CONFIG.URL_DEPOT){st.textContent="Envoi de la photo...";const r=await fetch(CONFIG.URL_DEPOT);if(!r.ok)throw new Error("fonction photo (HTTP "+r.status+")");const d=await r.json();
+const rp=await fetch(d.url,{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:ph});if(!rp.ok)throw new Error("photo refusée (HTTP "+rp.status+")");st.textContent="Photo envoyée : "+d.key}
+else st.textContent=ph?"Mode démonstration : photo non envoyée.":"";
+P.push({id:Date.now(),nom:$("#an").value,prix:+$("#ap").value,u:$("#au").value||"pièce",cat:$("#ac").value,v:MOI,d:"Fiche en brouillon.",e:CATS[$("#ac").value][0],s:"brouillon",pop:0});
+st.className="ok";st.textContent+=" Fiche enregistrée en brouillon : validez-la ci-dessus pour la publier.";mes();e.target.reset()}
+catch(x){st.className="er";st.textContent="Erreur : "+x.message}finally{$("#ab").disabled=false}}
+
+function route(){const h=location.hash.slice(1)||"accueil",[pg,id]=h.split("-"),m=$("#m");
+m.innerHTML=(V[pg]||V.accueil)(id);m.style.animation="none";m.offsetHeight;m.style.animation="";scrollTo(0,0);
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===pg));
+document.querySelectorAll("[data-cat]").forEach(a=>a.onclick=()=>{Q={q:"",cat:a.dataset.cat,max:"",tri:"pop"}});
+document.querySelectorAll("[data-ask]").forEach(a=>a.onclick=()=>{ASK=a.dataset.ask});
+if(pg==="catalogue"){liste();[["cq","q"],["cc","cat"],["cm","max"],["ct","tri"]].forEach(([i,k])=>$("#"+i).oninput=e=>{Q[k]=e.target.value;liste()})}
+if(pg==="vendeuse"){mes();$("#af").onsubmit=ajouter}
+if(pg==="assistant"){bulle("Bonjour ! Je réponds aux questions sur les produits publiés au catalogue.","a");
+$("#cf").onsubmit=e=>{e.preventDefault();const q=$("#ci").value.trim();if(!q)return;bulle(q,"u");bulle(repondre(q),"a");$("#ci").value=""};
+if(ASK){$("#ci").value=ASK;ASK="";$("#cf").requestSubmit()}}}
+$("#rf").onsubmit=e=>{e.preventDefault();Q={q:$("#rq").value,cat:"",max:"",tri:"pop"};location.hash==="#catalogue"?route():location.hash="catalogue"};
+addEventListener("hashchange",route);route();
+</script></body></html>
