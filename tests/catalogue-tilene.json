@@ -1,0 +1,506 @@
+[
+ {
+  "id": "tilene-tomates",
+  "produit": "Tomates fraîches des Niayes",
+  "vendeuse": "khady",
+  "rayon": "fruits-legumes",
+  "prix": 600,
+  "unite": "kg",
+  "transcription": "Tomates fraîches des Niayes, six cents francs le kilo.",
+  "etiquettes": [
+   "Tomato",
+   "Vegetable",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-gombo",
+  "produit": "Gombo frais",
+  "vendeuse": "khady",
+  "rayon": "fruits-legumes",
+  "prix": 300,
+  "unite": "tas",
+  "transcription": "Gombo frais, trois cents francs le tas.",
+  "etiquettes": [
+   "Okra",
+   "Vegetable",
+   "Produce"
+  ]
+ },
+ {
+  "id": "tilene-piment-frais",
+  "produit": "Piment frais",
+  "vendeuse": "seynabou",
+  "rayon": "fruits-legumes",
+  "prix": 200,
+  "unite": "tas",
+  "transcription": "Piment frais bien fort, deux cents francs le tas.",
+  "etiquettes": [
+   "Pepper",
+   "Vegetable",
+   "Chili"
+  ]
+ },
+ {
+  "id": "tilene-patates-douces",
+  "produit": "Patates douces",
+  "vendeuse": "khady",
+  "rayon": "fruits-legumes",
+  "prix": 400,
+  "unite": "kg",
+  "transcription": "Patates douces, quatre cents francs le kilo.",
+  "etiquettes": [
+   "Sweet Potato",
+   "Vegetable",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-manioc",
+  "produit": "Manioc frais",
+  "vendeuse": "seynabou",
+  "rayon": "fruits-legumes",
+  "prix": 350,
+  "unite": "kg",
+  "transcription": "Manioc frais, trois cent cinquante francs le kilo.",
+  "etiquettes": [
+   "Root",
+   "Vegetable",
+   "Produce"
+  ]
+ },
+ {
+  "id": "tilene-citrons-verts",
+  "produit": "Citrons verts",
+  "vendeuse": "mariama",
+  "rayon": "fruits-legumes",
+  "prix": 200,
+  "unite": "tas",
+  "transcription": "Citrons verts, deux cents francs le tas.",
+  "etiquettes": [
+   "Lime",
+   "Citrus Fruit",
+   "Fruit"
+  ]
+ },
+ {
+  "id": "tilene-madd",
+  "produit": "Madd (saba) de Casamance",
+  "vendeuse": "mariama",
+  "rayon": "fruits-legumes",
+  "prix": 500,
+  "unite": "tas",
+  "transcription": "Madd de Casamance, cinq cents francs le tas.",
+  "etiquettes": [
+   "Fruit",
+   "Produce",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-arachides",
+  "produit": "Arachides décortiquées du Saloum",
+  "vendeuse": "aminata",
+  "rayon": "fruits-legumes",
+  "prix": 1200,
+  "unite": "kg",
+  "transcription": "Arachides décortiquées du Saloum, mille deux cents francs le kilo.",
+  "etiquettes": [
+   "Peanut",
+   "Nut",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-mil",
+  "produit": "Mil souna",
+  "vendeuse": "aminata",
+  "rayon": "fruits-legumes",
+  "prix": 500,
+  "unite": "kg",
+  "transcription": "Mil souna, cinq cents francs le kilo.",
+  "etiquettes": [
+   "Grain",
+   "Seed",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-fonio",
+  "produit": "Fonio",
+  "vendeuse": "aminata",
+  "rayon": "fruits-legumes",
+  "prix": 1500,
+  "unite": "kg",
+  "transcription": "Fonio bien lavé, mille cinq cents francs le kilo.",
+  "etiquettes": [
+   "Grain",
+   "Seed",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-niebe",
+  "produit": "Niébé",
+  "vendeuse": "aminata",
+  "rayon": "fruits-legumes",
+  "prix": 900,
+  "unite": "kg",
+  "transcription": "Niébé, neuf cents francs le kilo.",
+  "etiquettes": [
+   "Bean",
+   "Legume",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-netetou",
+  "produit": "Nététou",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 250,
+  "unite": "boule",
+  "transcription": "Nététou, deux cent cinquante francs la boule.",
+  "etiquettes": [
+   "Spice",
+   "Food",
+   "Seasoning"
+  ]
+ },
+ {
+  "id": "tilene-guedj",
+  "produit": "Guedj (poisson séché)",
+  "vendeuse": "mame diarra",
+  "rayon": "epices",
+  "prix": 1000,
+  "unite": "pièce",
+  "transcription": "Guedj, poisson séché, mille francs la pièce.",
+  "etiquettes": [
+   "Dried Fish",
+   "Seafood",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-yet",
+  "produit": "Yét (mollusque séché)",
+  "vendeuse": "mame diarra",
+  "rayon": "epices",
+  "prix": 500,
+  "unite": "sachet",
+  "transcription": "Yét séché, cinq cents francs le sachet.",
+  "etiquettes": [
+   "Seafood",
+   "Food",
+   "Seasoning"
+  ]
+ },
+ {
+  "id": "tilene-kinkeliba",
+  "produit": "Kinkéliba",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 300,
+  "unite": "botte",
+  "transcription": "Kinkéliba, trois cents francs la botte.",
+  "etiquettes": [
+   "Herbal",
+   "Leaf",
+   "Plant"
+  ]
+ },
+ {
+  "id": "tilene-gingembre",
+  "produit": "Gingembre frais",
+  "vendeuse": "seynabou",
+  "rayon": "epices",
+  "prix": 1500,
+  "unite": "kg",
+  "transcription": "Gingembre frais, mille cinq cents francs le kilo.",
+  "etiquettes": [
+   "Ginger",
+   "Spice",
+   "Root"
+  ]
+ },
+ {
+  "id": "tilene-poivre-noir",
+  "produit": "Poivre noir en grains",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 500,
+  "unite": "sachet",
+  "transcription": "Poivre noir en grains, cinq cents francs le sachet.",
+  "etiquettes": [
+   "Spice",
+   "Pepper",
+   "Seed"
+  ]
+ },
+ {
+  "id": "tilene-pain-de-singe",
+  "produit": "Pain de singe (bouye)",
+  "vendeuse": "mame diarra",
+  "rayon": "epices",
+  "prix": 1000,
+  "unite": "kg",
+  "transcription": "Pain de singe, bouye, mille francs le kilo.",
+  "etiquettes": [
+   "Fruit",
+   "Food",
+   "Powder"
+  ]
+ },
+ {
+  "id": "tilene-tamarin",
+  "produit": "Tamarin (dakhar)",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 300,
+  "unite": "tas",
+  "transcription": "Tamarin, dakhar, trois cents francs le tas.",
+  "etiquettes": [
+   "Fruit",
+   "Spice",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-kani",
+  "produit": "Kani (piment séché)",
+  "vendeuse": "seynabou",
+  "rayon": "epices",
+  "prix": 300,
+  "unite": "sachet",
+  "transcription": "Kani, piment séché, trois cents francs le sachet.",
+  "etiquettes": [
+   "Chili",
+   "Spice",
+   "Pepper"
+  ]
+ },
+ {
+  "id": "tilene-pagne-manjak",
+  "produit": "Pagne tissé manjak",
+  "vendeuse": "bineta",
+  "rayon": "tissus",
+  "prix": 15000,
+  "unite": "pièce",
+  "transcription": "Pagne tissé manjak, quinze mille francs la pièce.",
+  "etiquettes": [
+   "Textile",
+   "Pattern",
+   "Rug"
+  ]
+ },
+ {
+  "id": "tilene-tie-dye",
+  "produit": "Pagne tie-dye (thioup)",
+  "vendeuse": "ndeye",
+  "rayon": "tissus",
+  "prix": 8000,
+  "unite": "pièce",
+  "transcription": "Pagne thioup teint à la main, huit mille francs la pièce.",
+  "etiquettes": [
+   "Textile",
+   "Dye",
+   "Pattern"
+  ]
+ },
+ {
+  "id": "tilene-voile-brode",
+  "produit": "Voile brodé",
+  "vendeuse": "bineta",
+  "rayon": "tissus",
+  "prix": 2000,
+  "unite": "mètre",
+  "transcription": "Voile brodé, deux mille francs le mètre.",
+  "etiquettes": [
+   "Lace",
+   "Textile",
+   "Embroidery"
+  ]
+ },
+ {
+  "id": "tilene-bazin-getzner",
+  "produit": "Bazin getzner",
+  "vendeuse": "ndeye",
+  "rayon": "tissus",
+  "prix": 30000,
+  "unite": "pièce",
+  "transcription": "Bazin getzner, trente mille francs la pièce.",
+  "etiquettes": [
+   "Textile",
+   "Silk",
+   "Clothing"
+  ]
+ },
+ {
+  "id": "tilene-mortier-pilon",
+  "produit": "Mortier et pilon en bois",
+  "vendeuse": "coumba",
+  "rayon": "artisanat",
+  "prix": 12000,
+  "unite": "pièce",
+  "transcription": "Mortier et pilon en bois, douze mille francs la pièce.",
+  "etiquettes": [
+   "Wood",
+   "Bowl",
+   "Handicraft"
+  ]
+ },
+ {
+  "id": "tilene-canari",
+  "produit": "Canari en terre cuite",
+  "vendeuse": "adja",
+  "rayon": "artisanat",
+  "prix": 5000,
+  "unite": "pièce",
+  "transcription": "Canari en terre cuite, cinq mille francs la pièce.",
+  "etiquettes": [
+   "Pottery",
+   "Jar",
+   "Clay"
+  ]
+ },
+ {
+  "id": "tilene-van-tresse",
+  "produit": "Van tressé",
+  "vendeuse": "coumba",
+  "rayon": "artisanat",
+  "prix": 2000,
+  "unite": "pièce",
+  "transcription": "Van tressé, deux mille francs la pièce.",
+  "etiquettes": [
+   "Basket",
+   "Woven",
+   "Handicraft"
+  ]
+ },
+ {
+  "id": "tilene-natte",
+  "produit": "Natte en paille",
+  "vendeuse": "coumba",
+  "rayon": "artisanat",
+  "prix": 4000,
+  "unite": "pièce",
+  "transcription": "Natte en paille, quatre mille francs la pièce.",
+  "etiquettes": [
+   "Rug",
+   "Woven",
+   "Mat"
+  ]
+ },
+ {
+  "id": "tilene-encensoir",
+  "produit": "Encensoir en terre cuite",
+  "vendeuse": "adja",
+  "rayon": "artisanat",
+  "prix": 1500,
+  "unite": "pièce",
+  "transcription": "Encensoir en terre cuite, mille cinq cents francs la pièce.",
+  "etiquettes": [
+   "Pottery",
+   "Clay",
+   "Handicraft"
+  ]
+ },
+ {
+  "id": "tilene-bol-bois",
+  "produit": "Bol en bois sculpté",
+  "vendeuse": "adja",
+  "rayon": "artisanat",
+  "prix": 2500,
+  "unite": "pièce",
+  "transcription": "Bol en bois sculpté, deux mille cinq cents francs la pièce.",
+  "etiquettes": [
+   "Bowl",
+   "Wood",
+   "Handicraft"
+  ]
+ },
+ {
+  "id": "tilene-savon-noir",
+  "produit": "Savon noir",
+  "vendeuse": "awa",
+  "rayon": "cosmetiques",
+  "prix": 500,
+  "unite": "pièce",
+  "transcription": "Savon noir, cinq cents francs la pièce.",
+  "etiquettes": [
+   "Soap",
+   "Cosmetics",
+   "Beauty"
+  ]
+ },
+ {
+  "id": "tilene-henne",
+  "produit": "Henné en poudre",
+  "vendeuse": "ndeye",
+  "rayon": "cosmetiques",
+  "prix": 500,
+  "unite": "sachet",
+  "transcription": "Henné en poudre, cinq cents francs le sachet.",
+  "etiquettes": [
+   "Powder",
+   "Cosmetics",
+   "Herbal"
+  ]
+ },
+ {
+  "id": "tilene-khol",
+  "produit": "Khôl",
+  "vendeuse": "ndeye",
+  "rayon": "cosmetiques",
+  "prix": 1000,
+  "unite": "pièce",
+  "transcription": "Khôl, mille francs la pièce.",
+  "etiquettes": [
+   "Cosmetics",
+   "Beauty",
+   "Makeup"
+  ]
+ },
+ {
+  "id": "tilene-huile-coco",
+  "produit": "Huile de coco",
+  "vendeuse": "awa",
+  "rayon": "cosmetiques",
+  "prix": 1500,
+  "unite": "bouteille",
+  "transcription": "Huile de coco, mille cinq cents francs la bouteille.",
+  "etiquettes": [
+   "Oil",
+   "Bottle",
+   "Cosmetics"
+  ]
+ },
+ {
+  "id": "tilene-huile-baobab",
+  "produit": "Huile de baobab",
+  "vendeuse": "awa",
+  "rayon": "cosmetiques",
+  "prix": 3000,
+  "unite": "flacon",
+  "transcription": "Huile de baobab, trois mille francs le flacon.",
+  "etiquettes": [
+   "Oil",
+   "Bottle",
+   "Cosmetics"
+  ]
+ },
+ {
+  "id": "tilene-gongo",
+  "produit": "Gongo (parfum traditionnel)",
+  "vendeuse": "adja",
+  "rayon": "cosmetiques",
+  "prix": 2000,
+  "unite": "sachet",
+  "transcription": "Gongo, deux mille francs le sachet.",
+  "etiquettes": [
+   "Powder",
+   "Perfume",
+   "Herbal"
+  ]
+ }
+]

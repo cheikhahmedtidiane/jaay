@@ -97,13 +97,16 @@ def prerequis():
 
     # 3. Vocabulaire Transcribe (palier 6)
     tr = s.client("transcribe")
+    fichier = ICI / "vocabulaire-jaay.txt"
+    cle = "vocabulaire/vocabulaire-jaay.txt"
+    s.client("s3").upload_file(str(fichier), BUCKET_MEDIAS, cle)
     try:
         tr.get_vocabulary(VocabularyName=VOCABULAIRE)
-        print(f"Vocabulaire {VOCABULAIRE} : existe déjà.")
+        # Déjà là : on le met à jour avec la liste du dépôt (mots du marché ajoutés au fil du projet)
+        tr.update_vocabulary(VocabularyName=VOCABULAIRE, LanguageCode="fr-FR",
+                             VocabularyFileUri=f"s3://{BUCKET_MEDIAS}/{cle}")
+        print(f"Vocabulaire {VOCABULAIRE} : mis à jour (prêt en 1 à 2 min).")
     except tr.exceptions.BadRequestException:
-        fichier = ICI / "vocabulaire-jaay.txt"
-        cle = "vocabulaire/vocabulaire-jaay.txt"
-        s.client("s3").upload_file(str(fichier), BUCKET_MEDIAS, cle)
         tr.create_vocabulary(VocabularyName=VOCABULAIRE, LanguageCode="fr-FR",
                              VocabularyFileUri=f"s3://{BUCKET_MEDIAS}/{cle}",
                              Tags=[{"Key": "Projet", "Value": P}])

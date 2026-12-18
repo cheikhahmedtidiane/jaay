@@ -140,7 +140,7 @@ em.accent { font-style: italic; color: var(--accent-texte); }
 
 /* ---------- Bandeau défilant (le crieur du marché) ---------- */
 .crieur { background: var(--bandeau); color: #fff; overflow: hidden; padding: 1.05rem 0; transform: rotate(-1.2deg); margin: 0 -2% ; box-shadow: var(--ombre-2); }
-.crieur .piste { display: flex; gap: 2.8rem; width: max-content; animation: defile 46s linear infinite; }
+.crieur .piste { display: flex; gap: 2.8rem; width: max-content; animation: defile var(--duree, 46s) linear infinite; }
 .crieur:hover .piste { animation-play-state: paused; }
 .crieur span { font: 600 1.02rem/1 var(--f-etiquette); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; gap: .9rem; }
 .crieur span b { color: var(--safran); font-weight: 700; }
@@ -511,6 +511,11 @@ dialog.fiche[open] { animation: apparait .45s var(--courbe); }
 .msg .ecouter svg { width: 14px; height: 14px; }
 .msg .ecouter:hover { opacity: 1; color: var(--accent-texte); }
 .msg .meta-msg + .ecouter { margin-left: 0; }
+
+/* Pagination du catalogue */
+.btn.plus { display: flex; flex-direction: column; gap: .3rem; margin: 2.2rem auto 0; padding: 1rem 2rem; }
+.btn.plus[hidden] { display: none; }
+.btn.plus small { font: 600 .7rem/1 var(--f-etiquette); letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
 
 /* ---------- Mode sombre : « Tilène la nuit » ---------- */
 [data-theme="dark"] {

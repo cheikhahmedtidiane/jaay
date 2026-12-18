@@ -13,11 +13,11 @@ const API = {
 };
 
 const RAYONS = {
-  "fruits-legumes": { nom: "Fruits & légumes", court: "Fruits", illus: "mangue", accroche: "Récoltés en Casamance et aux Niayes" },
-  epices: { nom: "Épices & infusions", court: "Épices", illus: "fleur", accroche: "Bissap, diar, poivre, bouye" },
+  "fruits-legumes": { nom: "Fruits, légumes & céréales", court: "Fruits & céréales", illus: "mangue", accroche: "Niayes, Casamance, Saloum" },
+  epices: { nom: "Épices & condiments", court: "Épices", illus: "fleur", accroche: "Bissap, nététou, guedj, kinkéliba" },
   tissus: { nom: "Tissus", court: "Tissus", illus: "tissu", accroche: "Wax, bazin riche, pagnes" },
   artisanat: { nom: "Artisanat", court: "Artisanat", illus: "panier", accroche: "Tressé et gravé à la main" },
-  cosmetiques: { nom: "Cosmétiques", court: "Beauté", illus: "pot", accroche: "Karité, thiouraye, huiles" },
+  cosmetiques: { nom: "Cosmétiques", court: "Beauté", illus: "pot", accroche: "Karité, savon noir, henné, huiles" },
 };
 const TEINTES_AVATAR = ["#2c2a7a", "#a3123a", "#c4552b", "#1d7a55", "#b5677a", "#8a5a00", "#4a47b8"];
 
@@ -107,7 +107,9 @@ function svg(nom) {
 }
 function illustrationDe(p) {
   const n = sansAccent(p.produit);
-  const regles = [[/bissap.*poudre|poudre.*bissap|bouye/, "poudre"], [/bissap|hibiscus|fleur/, "fleur"], [/selim|diar|poivre|clou/, "gousse"],
+  const regles = [[/henne|khol|gongo|pain de singe/, "poudre"], [/natte|van tresse/, "panier"], [/mortier|canari|encensoir/, "calebasse"],
+    [/arachide|mil\b|fonio|niebe|netetou|tamarin|kinkeliba|gingembre|kani|guedj|yet\b/, "gousse"],
+    [/tomate|gombo|patate|manioc|madd|citron/, "mangue"], [/bissap.*poudre|poudre.*bissap|bouye/, "poudre"], [/bissap|hibiscus|fleur/, "fleur"], [/selim|diar|poivre|clou/, "gousse"],
     [/piment|epice/, "piment"], [/mangue|mango|orange|citron/, "mangue"], [/oignon|echalote|legume/, "oignon"], [/wax|bazin|pagne|tissu|yard/, "tissu"],
     [/panier|raphia|tresse/, "panier"], [/calebasse|bol|grave/, "calebasse"], [/thiouraye|encens|parfum/, "encens"],
     [/karite|beurre|pot|savon|huile/, "pot"]];
@@ -119,7 +121,12 @@ const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/bissap/, null, "bissap-p
   [/bazin/, null, "bazin"], [/wax|pagne/, null, "wax"], [/panier|raphia/, null, "panier"], [/karite/, null, "karite"],
   [/selim|diar/, null, "poivre-selim"], [/oignon/, null, "oignons"], [/calebasse/, null, "calebasse"],
   [/thiouraye|encens/, null, "encens"]];
+/* Catalogue du marché (produits tilene-*) : la photo porte le nom du produit,
+   ex. tilene-gombo -> assets/photos/gombo.webp. Ajouter ici chaque photo livrée. */
+const PHOTOS_MARCHE = new Set([]);
 function photoDe(p) {
+  const id = String(p.id || "");
+  if (id.startsWith("tilene-")) { const f = id.slice(7); return PHOTOS_MARCHE.has(f) ? f : null; }
   const n = sansAccent(p.produit || "");
   for (const [oui, non, f] of PHOTOS) if (oui.test(n) && !(non && non.test(n))) return f;
   return null;
@@ -373,6 +380,7 @@ async function vitrine() {
   if (piste && produits.length) {
     const items = produits.map(p => el("span", {}, p.produit, el("b", { text: prixF(p.prix) })));
     piste.replaceChildren(...items, ...items.map(i => i.cloneNode(true)));
+    piste.style.setProperty("--duree", Math.max(30, items.length * 4.2) + "s");
   }
 
   // Rayons
@@ -384,25 +392,30 @@ async function vitrine() {
       el("span", { class: "illus-rayon" }, svg(r.illus)),
       el("span", {}, el("h3", { text: r.nom }), el("small", { text: n ? `${n} produit${n > 1 ? "s" : ""} · ${r.accroche}` : r.accroche })));
     b.style.setProperty("--d", i * 0.07 + "s");
-    b.addEventListener("click", () => { filtre.rayon = cle; majPuces(); afficher(); $("#catalogue").scrollIntoView(); });
+    b.addEventListener("click", () => { filtre.rayon = cle; filtre.n = PAGE; majPuces(); afficher(); $("#catalogue").scrollIntoView(); });
     return b;
   }));
 
   // Catalogue : filtres
-  const filtre = { rayon: "", texte: "", tri: "pertinence" };
+  const PAGE = 12;
+  const filtre = { rayon: "", texte: "", tri: "pertinence", n: PAGE };
+  const plus = el("button", { class: "btn fantome plus", type: "button", hidden: true,
+    onclick: () => { filtre.n += PAGE; afficher(); } });
+  grille.after(plus);
   const puces = $("#puces");
   function majPuces() {
     puces.replaceChildren(...[["", "Tout", produits.length], ...Object.entries(RAYONS).map(([k, r]) => [k, r.court, produits.filter(p => p.rayon === k).length])]
       .map(([k, nom, n]) => el("button", { class: "puce", type: "button", "aria-pressed": String(filtre.rayon === k),
-        onclick: () => { filtre.rayon = k; majPuces(); afficher(); } }, nom, el("i", { text: n }))));
+        onclick: () => { filtre.rayon = k; filtre.n = PAGE; majPuces(); afficher(); } }, nom, el("i", { text: n }))));
   }
-  $("#recherche").addEventListener("input", e => { filtre.texte = e.target.value; afficher(); });
-  $("#tri").addEventListener("change", e => { filtre.tri = e.target.value; afficher(); });
+  $("#recherche").addEventListener("input", e => { filtre.texte = e.target.value; filtre.n = PAGE; afficher(); });
+  $("#tri").addEventListener("change", e => { filtre.tri = e.target.value; filtre.n = PAGE; afficher(); });
 
   function afficher() {
     const t = sansAccent(filtre.texte.trim());
     let liste = produits.filter(p => (!filtre.rayon || p.rayon === filtre.rayon) &&
       (!t || sansAccent([p.produit, p.description, p.vendeuse, RAYONS[p.rayon]?.nom].join(" ")).includes(t)));
+    if (filtre.tri === "pertinence") liste.sort((a, b) => !!photoDe(b) - !!photoDe(a));
     if (filtre.tri === "prix-asc") liste.sort((a, b) => a.prix - b.prix);
     if (filtre.tri === "prix-desc") liste.sort((a, b) => b.prix - a.prix);
     if (filtre.tri === "nom") liste.sort((a, b) => a.produit.localeCompare(b.produit, "fr"));
@@ -411,9 +424,13 @@ async function vitrine() {
         "Essayez un autre mot, ou ", el("a", { href: "#", text: "demandez à l'assistant", onclick: e => { e.preventDefault(); assistant.ouvrir(filtre.texte ? `Avez-vous ${filtre.texte} ?` : ""); } }), "."));
       return;
     }
-    grille.replaceChildren(...liste.map((p, i) => {
-      const c = carte(p); c.classList.add("revele"); c.style.setProperty("--d", Math.min(i, 8) * 0.05 + "s"); return c;
+    const visibles = liste.slice(0, filtre.n);
+    grille.replaceChildren(...visibles.map((p, i) => {
+      const c = carte(p); c.classList.add("revele"); c.style.setProperty("--d", Math.min(i % PAGE, 8) * 0.05 + "s"); return c;
     }));
+    const reste = liste.length - visibles.length;
+    plus.hidden = reste <= 0;
+    plus.replaceChildren(`Afficher ${Math.min(reste, PAGE)} produits de plus`, el("small", { text: `${visibles.length} sur ${liste.length}` }));
     reveler(grille);
   }
   function carte(p) {
