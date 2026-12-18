@@ -502,5 +502,327 @@
    "Perfume",
    "Herbal"
   ]
+ },
+ {
+  "id": "tilene-sandales-cuir",
+  "produit": "Sandales en cuir (homme)",
+  "vendeuse": "awa",
+  "rayon": "artisanat",
+  "prix": 8000,
+  "unite": "paire",
+  "transcription": "Sandales en cuir pour homme, huit mille francs la paire.",
+  "etiquettes": [
+   "Sandal",
+   "Footwear",
+   "Leather"
+  ]
+ },
+ {
+  "id": "tilene-masque-bois",
+  "produit": "Masque sculpté en bois",
+  "vendeuse": "coumba",
+  "rayon": "artisanat",
+  "prix": 15000,
+  "unite": "pièce",
+  "transcription": "Masque sculpté en bois, quinze mille francs la pièce.",
+  "etiquettes": [
+   "Mask",
+   "Wood",
+   "Art"
+  ]
+ },
+ {
+  "id": "tilene-sac-tresse",
+  "produit": "Sac tressé coloré",
+  "vendeuse": "bineta",
+  "rayon": "artisanat",
+  "prix": 4000,
+  "unite": "pièce",
+  "transcription": "Sac tressé coloré, quatre mille francs la pièce.",
+  "etiquettes": [
+   "Basket",
+   "Bag",
+   "Woven"
+  ]
+ },
+ {
+  "id": "tilene-huile-amande",
+  "produit": "Huile d'amande douce",
+  "vendeuse": "adja",
+  "rayon": "cosmetiques",
+  "prix": 2500,
+  "unite": "flacon",
+  "transcription": "Huile d'amande douce, deux mille cinq cents francs le flacon.",
+  "etiquettes": [
+   "Bottle",
+   "Oil",
+   "Almond"
+  ]
+ },
+ {
+  "id": "tilene-huile-argan",
+  "produit": "Huile d'argan",
+  "vendeuse": "adja",
+  "rayon": "cosmetiques",
+  "prix": 4000,
+  "unite": "flacon",
+  "transcription": "Huile d'argan, quatre mille francs le flacon.",
+  "etiquettes": [
+   "Bottle",
+   "Oil",
+   "Cosmetics"
+  ]
+ },
+ {
+  "id": "tilene-anis-etoile",
+  "produit": "Anis étoilé (badiane)",
+  "vendeuse": "mariama",
+  "rayon": "epices",
+  "prix": 500,
+  "unite": "sachet",
+  "transcription": "Anis étoilé, cinq cents francs le sachet.",
+  "etiquettes": [
+   "Spice",
+   "Star Anise",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-ngoune-ngoune",
+  "produit": "Basilic ngoune-ngoune",
+  "vendeuse": "seynabou",
+  "rayon": "epices",
+  "prix": 100,
+  "unite": "botte",
+  "transcription": "Ngoune-ngoune, basilic, cent francs la botte.",
+  "etiquettes": [
+   "Basil",
+   "Herb",
+   "Plant"
+  ]
+ },
+ {
+  "id": "tilene-cannelle",
+  "produit": "Cannelle en bâtons",
+  "vendeuse": "mariama",
+  "rayon": "epices",
+  "prix": 300,
+  "unite": "sachet",
+  "transcription": "Cannelle en bâtons, trois cents francs le sachet.",
+  "etiquettes": [
+   "Cinnamon",
+   "Spice",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-citronnelle",
+  "produit": "Citronnelle séchée",
+  "vendeuse": "seynabou",
+  "rayon": "epices",
+  "prix": 200,
+  "unite": "botte",
+  "transcription": "Citronnelle séchée, deux cents francs la botte.",
+  "etiquettes": [
+   "Herb",
+   "Plant",
+   "Dried"
+  ]
+ },
+ {
+  "id": "tilene-clou-girofle",
+  "produit": "Clous de girofle",
+  "vendeuse": "mariama",
+  "rayon": "epices",
+  "prix": 500,
+  "unite": "sachet",
+  "transcription": "Clous de girofle, cinq cents francs le sachet.",
+  "etiquettes": [
+   "Spice",
+   "Clove",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-curcuma",
+  "produit": "Curcuma en poudre",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 500,
+  "unite": "sachet",
+  "transcription": "Curcuma en poudre, cinq cents francs le sachet.",
+  "etiquettes": [
+   "Spice",
+   "Powder",
+   "Turmeric"
+  ]
+ },
+ {
+  "id": "tilene-verveine",
+  "produit": "Verveine séchée",
+  "vendeuse": "seynabou",
+  "rayon": "epices",
+  "prix": 300,
+  "unite": "sachet",
+  "transcription": "Verveine séchée, trois cents francs le sachet.",
+  "etiquettes": [
+   "Herb",
+   "Tea",
+   "Dried"
+  ]
+ },
+ {
+  "id": "tilene-menthe",
+  "produit": "Menthe nana",
+  "vendeuse": "ndeye",
+  "rayon": "epices",
+  "prix": 100,
+  "unite": "botte",
+  "transcription": "Menthe nana, cent francs la botte.",
+  "etiquettes": [
+   "Mint",
+   "Herb",
+   "Plant"
+  ]
+ },
+ {
+  "id": "tilene-safran",
+  "produit": "Safran en pistils",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 1000,
+  "unite": "sachet",
+  "transcription": "Safran en pistils, mille francs le sachet.",
+  "etiquettes": [
+   "Spice",
+   "Saffron",
+   "Food"
+  ]
+ },
+ {
+  "id": "tilene-brocart",
+  "produit": "Brocart",
+  "vendeuse": "mame diarra",
+  "rayon": "tissus",
+  "prix": 3500,
+  "unite": "mètre",
+  "transcription": "Brocart, trois mille cinq cents francs le mètre.",
+  "etiquettes": [
+   "Fabric",
+   "Textile",
+   "Brocade"
+  ]
+ },
+ {
+  "id": "tilene-crepe-chanel",
+  "produit": "Crêpe Chanel unie",
+  "vendeuse": "mame diarra",
+  "rayon": "tissus",
+  "prix": 2000,
+  "unite": "mètre",
+  "transcription": "Crêpe Chanel, deux mille francs le mètre.",
+  "etiquettes": [
+   "Fabric",
+   "Textile",
+   "Clothing"
+  ]
+ },
+ {
+  "id": "tilene-crepe-jazz",
+  "produit": "Crêpe jazz",
+  "vendeuse": "aminata",
+  "rayon": "tissus",
+  "prix": 2500,
+  "unite": "mètre",
+  "transcription": "Crêpe jazz, deux mille cinq cents francs le mètre.",
+  "etiquettes": [
+   "Fabric",
+   "Textile",
+   "Curtain"
+  ]
+ },
+ {
+  "id": "tilene-dentelle",
+  "produit": "Dentelle",
+  "vendeuse": "aminata",
+  "rayon": "tissus",
+  "prix": 5000,
+  "unite": "mètre",
+  "transcription": "Dentelle, cinq mille francs le mètre.",
+  "etiquettes": [
+   "Lace",
+   "Fabric",
+   "Textile"
+  ]
+ },
+ {
+  "id": "tilene-dentelle-nigeriane",
+  "produit": "Dentelle nigériane brodée",
+  "vendeuse": "mame diarra",
+  "rayon": "tissus",
+  "prix": 7000,
+  "unite": "mètre",
+  "transcription": "Dentelle nigériane, sept mille francs le mètre.",
+  "etiquettes": [
+   "Lace",
+   "Fabric",
+   "Embroidery"
+  ]
+ },
+ {
+  "id": "tilene-palman",
+  "produit": "Palman (tissu teint)",
+  "vendeuse": "aminata",
+  "rayon": "tissus",
+  "prix": 3000,
+  "unite": "mètre",
+  "transcription": "Palman, trois mille francs le mètre.",
+  "etiquettes": [
+   "Fabric",
+   "Textile",
+   "Dye"
+  ]
+ },
+ {
+  "id": "tilene-soie",
+  "produit": "Satin de soie",
+  "vendeuse": "mame diarra",
+  "rayon": "tissus",
+  "prix": 3000,
+  "unite": "mètre",
+  "transcription": "Satin de soie, trois mille francs le mètre.",
+  "etiquettes": [
+   "Silk",
+   "Satin",
+   "Fabric"
+  ]
+ },
+ {
+  "id": "tilene-tissu-perle",
+  "produit": "Tulle perlé",
+  "vendeuse": "aminata",
+  "rayon": "tissus",
+  "prix": 9000,
+  "unite": "mètre",
+  "transcription": "Tulle perlé, neuf mille francs le mètre.",
+  "etiquettes": [
+   "Fabric",
+   "Bead",
+   "Embroidery"
+  ]
+ },
+ {
+  "id": "tilene-voile-coton",
+  "produit": "Voile de coton",
+  "vendeuse": "aminata",
+  "rayon": "tissus",
+  "prix": 1500,
+  "unite": "mètre",
+  "transcription": "Voile de coton, mille cinq cents francs le mètre.",
+  "etiquettes": [
+   "Fabric",
+   "Cotton",
+   "Textile"
+  ]
  }
 ]

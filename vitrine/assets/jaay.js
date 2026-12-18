@@ -123,7 +123,11 @@ const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/bissap/, null, "bissap-p
   [/thiouraye|encens/, null, "encens"]];
 /* Catalogue du marché (produits tilene-*) : la photo porte le nom du produit,
    ex. tilene-gombo -> assets/photos/gombo.webp. Ajouter ici chaque photo livrée. */
-const PHOTOS_MARCHE = new Set([]);
+const PHOTOS_MARCHE = new Set([
+  "anis-etoile", "brocart", "cannelle", "citronnelle", "citrons-verts", "clou-girofle", "crepe-chanel", "crepe-jazz",
+  "curcuma", "dentelle", "dentelle-nigeriane", "gombo", "henne", "huile-amande", "huile-argan", "khol",
+  "masque-bois", "menthe", "natte", "ngoune-ngoune", "pagne-manjak", "palman", "sac-tresse", "safran",
+  "sandales-cuir", "soie", "tie-dye", "tissu-perle", "verveine", "voile-brode", "voile-coton"]);
 function photoDe(p) {
   const id = String(p.id || "");
   if (id.startsWith("tilene-")) { const f = id.slice(7); return PHOTOS_MARCHE.has(f) ? f : null; }
