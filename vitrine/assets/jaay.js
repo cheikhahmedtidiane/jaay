@@ -13,11 +13,11 @@ const API = {
 };
 
 const RAYONS = {
-  "fruits-legumes": { nom: "Fruits, légumes & céréales", court: "Fruits & céréales", illus: "mangue", accroche: "Niayes, Casamance, Saloum" },
-  epices: { nom: "Épices & condiments", court: "Épices", illus: "fleur", accroche: "Bissap, nététou, guedj, kinkéliba" },
-  tissus: { nom: "Tissus", court: "Tissus", illus: "tissu", accroche: "Wax, bazin riche, pagnes" },
-  artisanat: { nom: "Artisanat", court: "Artisanat", illus: "panier", accroche: "Tressé et gravé à la main" },
-  cosmetiques: { nom: "Cosmétiques", court: "Beauté", illus: "pot", accroche: "Karité, savon noir, henné, huiles" },
+  "fruits-legumes": { nom: "Fruits, légumes & céréales", court: "Fruits & céréales", photo: "mangues", accroche: "Niayes, Casamance, Saloum" },
+  epices: { nom: "Épices & condiments", court: "Épices", photo: "bissap-seche", accroche: "Bissap, nététou, guedj, kinkéliba" },
+  tissus: { nom: "Tissus", court: "Tissus", photo: "wax", accroche: "Wax, bazin riche, pagnes" },
+  artisanat: { nom: "Artisanat", court: "Artisanat", photo: "panier", accroche: "Tressé et gravé à la main" },
+  cosmetiques: { nom: "Cosmétiques", court: "Beauté", photo: "karite", accroche: "Karité, savon noir, henné, huiles" },
 };
 const TEINTES_AVATAR = ["#2c2a7a", "#a3123a", "#c4552b", "#1d7a55", "#b5677a", "#8a5a00", "#4a47b8"];
 
@@ -74,19 +74,8 @@ function texteRiche(conteneur, texte) {
   return conteneur;
 }
 
-/* ---------- Illustrations (constantes, dessinées pour Jaay) ---------- */
+/* ---------- Icônes d'interface (constantes, dessinées pour Jaay) ---------- */
 const SVG = {
-  fleur: '<svg viewBox="0 0 64 64"><g transform="translate(32 32)"><g fill="#d61f4f"><ellipse rx="9" ry="16" cy="-13"/><ellipse rx="9" ry="16" cy="-13" transform="rotate(72)"/><ellipse rx="9" ry="16" cy="-13" transform="rotate(144)"/><ellipse rx="9" ry="16" cy="-13" transform="rotate(216)"/><ellipse rx="9" ry="16" cy="-13" transform="rotate(288)"/></g><g fill="#a3123a"><ellipse rx="4" ry="9" cy="-9"/><ellipse rx="4" ry="9" cy="-9" transform="rotate(72)"/><ellipse rx="4" ry="9" cy="-9" transform="rotate(144)"/><ellipse rx="4" ry="9" cy="-9" transform="rotate(216)"/><ellipse rx="4" ry="9" cy="-9" transform="rotate(288)"/></g><circle r="5" fill="#f2a81d"/><circle r="2" fill="#6f0c2a"/></g></svg>',
-  piment: '<svg viewBox="0 0 64 64"><path d="M40 14c5 2 6 7 4 10" stroke="#1d7a55" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 22c-14 0-24 14-28 30-1 4 3 5 5 2 8-10 18-16 24-24 3-4 2-8-1-8z" fill="#d61f4f"/><path d="M36 26c-6 4-11 10-15 18" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 18l8 2-2 6-8-1z" fill="#1d7a55"/></svg>',
-  gousse: '<svg viewBox="0 0 64 64"><g fill="#5b3a1e"><rect x="12" y="10" width="9" height="40" rx="4.5" transform="rotate(-14 16 30)"/><rect x="27" y="8" width="9" height="44" rx="4.5"/><rect x="42" y="10" width="9" height="40" rx="4.5" transform="rotate(14 46 30)"/></g><g fill="#3b2412"><circle cx="31.5" cy="18" r="2"/><circle cx="31.5" cy="28" r="2"/><circle cx="31.5" cy="38" r="2"/><circle cx="17" cy="22" r="1.8"/><circle cx="15" cy="34" r="1.8"/><circle cx="46" cy="22" r="1.8"/><circle cx="48" cy="34" r="1.8"/></g><path d="M20 54h24" stroke="#c4552b" stroke-width="4" stroke-linecap="round"/></svg>',
-  mangue: '<svg viewBox="0 0 64 64"><path d="M33 14c13 0 21 11 19 24-2 12-12 18-22 16S12 44 13 33c1-12 9-19 20-19z" fill="#f2a81d"/><path d="M33 14c13 0 21 11 19 24-1 7-5 12-10 15 6-6 8-16 4-26-3-7-8-11-13-13z" fill="#e57f12"/><path d="M20 27c2-5 6-8 11-9" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 14c-1-4 1-7 4-9" stroke="#5b3a1e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 8c7-4 14-2 17 3-7 3-13 2-17-3z" fill="#1d7a55"/></svg>',
-  oignon: '<svg viewBox="0 0 64 64"><path d="M32 12c4 6 16 12 18 24 2 11-7 18-18 18S12 47 14 36c2-12 14-18 18-24z" fill="#9b2c5c"/><path d="M32 12c-2 8-8 14-8 26 0 8 3 14 8 16" stroke="#c4517f" stroke-width="2.5" fill="none"/><path d="M32 12c2 8 8 14 8 26 0 8-3 14-8 16" stroke="#c4517f" stroke-width="2.5" fill="none"/><path d="M32 12c0-3 1-6 3-8M32 12c0-3-2-5-4-7" stroke="#1d7a55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 54l-3 4M32 54v5M38 54l3 4" stroke="#d7c3a5" stroke-width="2" stroke-linecap="round"/></svg>',
-  tissu: '<svg viewBox="0 0 64 64"><rect x="8" y="34" width="48" height="12" rx="3" fill="#c4552b"/><rect x="8" y="22" width="48" height="12" rx="3" fill="#2c2a7a"/><rect x="8" y="10" width="48" height="12" rx="3" fill="#f2a81d"/><g fill="#fff" fill-opacity=".75"><circle cx="16" cy="28" r="2.4"/><circle cx="26" cy="28" r="2.4"/><circle cx="36" cy="28" r="2.4"/><circle cx="46" cy="28" r="2.4"/></g><path d="M12 16h40M12 40l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/><path d="M56 46c0 6-6 8-12 8H14" stroke="#a3123a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
-  panier: '<svg viewBox="0 0 64 64"><path d="M14 26c0-10 8-18 18-18s18 8 18 18" stroke="#8a5a2b" stroke-width="4" fill="none"/><path d="M8 26h48l-5 26c-1 3-3 4-6 4H19c-3 0-5-1-6-4z" fill="#d9a55b"/><path d="M10 34h44M11 42h42M12 50h40" stroke="#a8743a" stroke-width="2.5"/><path d="M20 26l3 30M32 26v30M44 26l-3 30" stroke="#a8743a" stroke-width="2.5"/><rect x="6" y="23" width="52" height="6" rx="3" fill="#c4552b"/></svg>',
-  calebasse: '<svg viewBox="0 0 64 64"><path d="M6 28h52c0 15-12 26-26 26S6 43 6 28z" fill="#d9a55b"/><ellipse cx="32" cy="28" rx="26" ry="6" fill="#8a5a2b"/><ellipse cx="32" cy="28" rx="21" ry="3.6" fill="#5b3a1e"/><path d="M12 36l5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4" stroke="#5b3a1e" stroke-width="2.2" fill="none"/><path d="M20 46h24" stroke="#5b3a1e" stroke-width="2.2" stroke-dasharray="3 3"/></svg>',
-  pot: '<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="10" rx="3" fill="#a3123a"/><path d="M12 22h40v26c0 5-4 8-9 8H21c-5 0-9-3-9-8z" fill="#f7ead8"/><path d="M12 22h40v6H12z" fill="#e7b9a4"/><rect x="18" y="32" width="28" height="14" rx="3" fill="#f2a81d"/><path d="M24 39h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M17 26c0 10 1 20 3 26" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
-  encens: '<svg viewBox="0 0 64 64"><path d="M30 34c-6-5 6-9 0-15s4-9 2-14" stroke="#9b95c9" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 34c-4-4 4-7 0-11" stroke="#c8c3e8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M12 36h40c0 10-9 18-20 18S12 46 12 36z" fill="#c4552b"/><ellipse cx="32" cy="36" rx="20" ry="4.5" fill="#7e2f14"/><circle cx="27" cy="35" r="2.4" fill="#f2a81d"/><circle cx="35" cy="36" r="2" fill="#f2a81d"/><path d="M24 58h16" stroke="#7e2f14" stroke-width="4" stroke-linecap="round"/></svg>',
-  poudre: '<svg viewBox="0 0 64 64"><path d="M18 16h28l4 40H14z" fill="#f7ead8"/><path d="M18 16h28l1 8H17z" fill="#a3123a"/><rect x="21" y="30" width="22" height="14" rx="3" fill="#d61f4f"/><path d="M26 37h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 56c6-4 12-4 18 0s12 4 18 0" stroke="#a3123a" stroke-width="3" fill="none"/></svg>',
   etoile: '<svg viewBox="0 0 64 64"><path d="M32 6l7 18 19 1-15 12 5 19-16-11-16 11 5-19L6 25l19-1z" fill="#f2a81d"/></svg>',
   ia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
   fleche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -105,17 +94,6 @@ function svg(nom) {
   s.setAttribute("aria-hidden", "true");
   return s;
 }
-function illustrationDe(p) {
-  const n = sansAccent(p.produit);
-  const regles = [[/henne|khol|gongo|pain de singe/, "poudre"], [/natte|van tresse/, "panier"], [/mortier|canari|encensoir/, "calebasse"],
-    [/arachide|mil\b|fonio|niebe|netetou|tamarin|kinkeliba|gingembre|kani|guedj|yet\b/, "gousse"],
-    [/tomate|gombo|patate|manioc|madd|citron/, "mangue"], [/bissap.*poudre|poudre.*bissap|bouye/, "poudre"], [/bissap|hibiscus|fleur/, "fleur"], [/selim|diar|poivre|clou/, "gousse"],
-    [/piment|epice/, "piment"], [/mangue|mango|orange|citron/, "mangue"], [/oignon|echalote|legume/, "oignon"], [/wax|bazin|pagne|tissu|yard/, "tissu"],
-    [/panier|raphia|tresse/, "panier"], [/calebasse|bol|grave/, "calebasse"], [/thiouraye|encens|parfum/, "encens"],
-    [/karite|beurre|pot|savon|huile/, "pot"]];
-  for (const [re, nom] of regles) if (re.test(n)) return nom;
-  return RAYONS[p.rayon]?.illus || "etoile";
-}
 /* Photos réelles (prises par l'équipe, réencodées en WebP sans métadonnées) */
 const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/bissap/, null, "bissap-poudre"], [/mangue/, null, "mangues"],
   [/bazin/, null, "bazin"], [/wax|pagne/, null, "wax"], [/panier|raphia/, null, "panier"], [/karite/, null, "karite"],
@@ -124,13 +102,18 @@ const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/bissap/, null, "bissap-p
 /* Catalogue du marché (produits tilene-*) : la photo porte le nom du produit,
    ex. tilene-gombo -> assets/photos/gombo.webp. Ajouter ici chaque photo livrée. */
 const PHOTOS_MARCHE = new Set([
-  "anis-etoile", "brocart", "cannelle", "citronnelle", "citrons-verts", "clou-girofle", "crepe-chanel", "crepe-jazz",
-  "curcuma", "dentelle", "dentelle-nigeriane", "gombo", "henne", "huile-amande", "huile-argan", "khol",
-  "masque-bois", "menthe", "natte", "ngoune-ngoune", "pagne-manjak", "palman", "sac-tresse", "safran",
-  "sandales-cuir", "soie", "tie-dye", "tissu-perle", "verveine", "voile-brode", "voile-coton"]);
+  "anis-etoile", "arachides", "bol-bois", "brocart", "canari", "cannelle", "citronnelle", "citrons-verts",
+  "clou-girofle", "crepe-chanel", "crepe-jazz", "curcuma", "dentelle", "dentelle-nigeriane", "encensoir", "gingembre",
+  "gombo", "gongo", "guedj", "henne", "huile-amande", "huile-argan", "huile-coco", "khol",
+  "kinkeliba", "madd", "manioc", "masque-bois", "menthe", "mortier-pilon", "natte", "netetou",
+  "ngoune-ngoune", "niebe", "pagne-manjak", "pain-de-singe", "palman", "patates-douces", "piment-frais", "poivre-noir",
+  "sac-tresse", "safran", "sandales-cuir", "soie", "tamarin", "tie-dye", "tissu-perle", "tomates",
+  "verveine", "voile-brode", "voile-coton", "yet"]);
+/* Produits du marché montrés avec une photo de l'équipe déjà en place */
+const ALIAS_MARCHE = { "bazin-getzner": "bazin" };
 function photoDe(p) {
   const id = String(p.id || "");
-  if (id.startsWith("tilene-")) { const f = id.slice(7); return PHOTOS_MARCHE.has(f) ? f : null; }
+  if (id.startsWith("tilene-")) { const f = id.slice(7); return PHOTOS_MARCHE.has(f) ? f : (ALIAS_MARCHE[f] || null); }
   const n = sansAccent(p.produit || "");
   for (const [oui, non, f] of PHOTOS) if (oui.test(n) && !(non && non.test(n))) return f;
   return null;
@@ -142,10 +125,10 @@ function visuel(p, classe = "illus") {
   const rayon = RAYONS[p.rayon] ? p.rayon : "epices";
   const f = photoDe(p);
   if (f) return el("div", { class: `${classe} photo motif-${rayon}` }, el("div", { class: "cadre" }, image(f, p.produit || "")));
-  // Pas encore de photo : ambiance du rayon + illustration
+  // Pas encore de photo du produit : la photo de son rayon, annoncée comme telle
   return el("div", { class: `${classe} ambiance motif-${rayon}` },
     el("div", { class: "cadre" }, image(`rayon-${rayon}`)),
-    el("div", { class: "medaillon" }, svg(illustrationDe(p))));
+    el("span", { class: "photo-rayon", text: "Photo du rayon" }));
 }
 
 /* ---------- Thème clair / sombre ---------- */
@@ -354,13 +337,26 @@ async function vitrine() {
   compter($("#n-vendeuses"), vendeuses.length);
   compter($("#n-rayons"), rayonsActifs.size);
 
-  // Collage du héros : deux vrais produits
-  const vitrines = [...produits].sort((a, b) => !!photoDe(b) - !!photoDe(a) || b.prix - a.prix);
-  [["#v1", vitrines[1]], ["#v2", vitrines[0]]].forEach(([sel, p]) => {
-    const v = $(sel); if (!v || !p) return;
-    v.replaceChildren(visuel(p), el("p", { text: p.produit }), el("p", { class: "prix-mini", text: prixF(p.prix) + " / " + (p.unite || "pièce") }));
-    v.addEventListener("click", () => ouvrirFiche(p));
-  });
+  // L'étal de l'accueil : quatre produits avec leur vraie photo, de rayons différents, tirés à chaque visite
+  const etal = $("#etal");
+  if (etal) {
+    const vus = new Set(), choisis = [];
+    const melange = produits.filter(photoDe).sort(() => Math.random() - .5);
+    for (const passe of [true, false]) for (const p of melange) {
+      if (choisis.length >= 4 || vus.has(photoDe(p)) || choisis.includes(p)) continue;
+      if (passe && choisis.some(c => c.rayon === p.rayon)) continue;
+      vus.add(photoDe(p)); choisis.push(p);
+    }
+    const moinsCher = [...produits].filter(p => p.prix > 0).sort((a, b) => a.prix - b.prix)[0];
+    etal.replaceChildren(...choisis.map((p, i) => {
+      const c = el("button", { class: "cliche", type: "button", onclick: () => ouvrirFiche(p), "aria-label": `${p.produit}, ${prixF(p.prix)}` },
+        image(photoDe(p), ""), el("b", { text: p.produit }),
+        el("small", {}, prixF(p.prix), el("i", { text: " / " + (p.unite || "pièce") })));
+      c.style.setProperty("--d", .15 + i * .12 + "s");
+      return c;
+    }), moinsCher ? el("div", { class: "bulle-ia", "aria-hidden": "true" }, el("b", { text: "Jaay répond" }),
+      `« Le moins cher ? ${moinsCher.produit}, ${prixF(moinsCher.prix)} ${moinsCher.unite ? "par " + moinsCher.unite : "pièce"}, chez ${moinsCher.vendeuse || "une vendeuse"}. »`) : null);
+  }
 
   // Bannière « À la une » : un produit avec photo, qui change à chaque visite
   const une = $("#une");
@@ -393,12 +389,26 @@ async function vitrine() {
     const n = produits.filter(p => p.rayon === cle).length;
     const b = el("button", { class: `rayon motif-${cle} revele`, type: "button" },
       image(`rayon-${cle}`, "", "fond-rayon"),
-      el("span", { class: "illus-rayon" }, svg(r.illus)),
+      el("span", { class: "illus-rayon" }, image(r.photo, "")),
       el("span", {}, el("h3", { text: r.nom }), el("small", { text: n ? `${n} produit${n > 1 ? "s" : ""} · ${r.accroche}` : r.accroche })));
     b.style.setProperty("--d", i * 0.07 + "s");
     b.addEventListener("click", () => { filtre.rayon = cle; filtre.n = PAGE; majPuces(); afficher(); $("#catalogue").scrollIntoView(); });
     return b;
   }));
+
+  // Raccourcis de l'accueil : chaque rayon, avec sa photo
+  const allerAuRayon = cle => { filtre.rayon = cle; filtre.n = PAGE; majPuces(); afficher(); $("#catalogue").scrollIntoView(); };
+  $("#raccourcis")?.replaceChildren(...Object.entries(RAYONS).map(([cle, r]) => {
+    const n = produits.filter(p => p.rayon === cle).length;
+    return el("a", { href: "#catalogue", onclick: e => { e.preventDefault(); allerAuRayon(cle); } },
+      image(r.photo, ""), r.court, n ? el("i", { text: String(n) }) : null);
+  }));
+  $("#recherche-accueil")?.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    $("#recherche").value = filtre.texte = e.target.value; filtre.rayon = ""; filtre.n = PAGE;
+    majPuces(); afficher(); $("#catalogue").scrollIntoView();
+  });
 
   // Catalogue : filtres
   const PAGE = 12;

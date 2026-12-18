@@ -33,29 +33,29 @@
 </header>
 
 <main>
-  <section class="heros">
+  <section class="accueil">
     <div class="conteneur">
-      <div>
-        <span class="surtitre">Jaay · « vendre » en wolof</span>
-        <h1>Le marché Tilène, <span class="trait">ouvert<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></span> <em class="accent">jour et nuit.</em></h1>
-        <p class="chapo">Bissap de Kaolack, wax hollandais, karité du Mali… Les vendeuses de Tilène publient leurs produits en une photo et un message vocal. Vous trouvez, vous comparez, vous demandez : notre assistant vous répond.</p>
-        <div class="actions">
-          <a class="btn" href="#catalogue">Découvrir les étals <span data-svg="fleche"></span></a>
-          <a class="btn fantome" href="assistant.html" data-ouvrir-assistant>Poser une question</a>
+      <div class="cadre-accueil">
+        <img class="fond-accueil" src="assets/photos/marche.webp" alt="" fetchpriority="high" decoding="async">
+        <div class="accueil-texte">
+          <span class="surtitre">Dakar · marché Tilène</span>
+          <h1>Bienvenue au marché, <em>ouvert jour et nuit.</em></h1>
+          <p class="chapo">Bissap de Kaolack, wax hollandais, karité, épices en vrac… Les vendeuses de Tilène publient leurs produits en une photo et un message vocal. Flânez entre les étals, comparez les prix, posez vos questions : Jaay vous répond.</p>
+          <div class="actions">
+            <a class="btn safran" href="#catalogue">Découvrir les étals <span data-svg="fleche"></span></a>
+            <a class="btn verre" href="assistant.html" data-ouvrir-assistant><span data-svg="ia"></span>Demander à Jaay</a>
+          </div>
+          <div class="chiffres">
+            <div><b id="n-produits">0</b><span>produits en ligne</span></div>
+            <div><b id="n-vendeuses">0</b><span>vendeuses</span></div>
+            <div><b id="n-rayons">0</b><span>rayons</span></div>
+          </div>
         </div>
-        <div class="chiffres">
-          <div><b id="n-produits">0</b><span>produits en ligne</span></div>
-          <div><b id="n-vendeuses">0</b><span>vendeuses</span></div>
-          <div><b id="n-rayons">0</b><span>rayons</span></div>
-        </div>
+        <div class="etal" id="etal" aria-label="Quelques produits du jour"></div>
       </div>
-      <div class="collage" aria-hidden="true">
-        <div class="disque d1 motif-tissus"></div>
-        <div class="disque d2 motif-fruits-legumes"></div>
-        <div class="disque d3 motif-epices"></div>
-        <div class="vignette v1" id="v1"></div>
-        <div class="vignette v2" id="v2"></div>
-        <div class="bulle-ia"><b>Jaay répond</b>« Le moins cher ? Le poivre de Sélim, 500 F le tas, chez Fatou. »</div>
+      <div class="accueil-barre">
+        <label class="recherche grande"><span data-svg="loupe"></span><span class="sr">Chercher un produit</span><input id="recherche-accueil" type="search" placeholder="Que cherchez-vous ? Bissap, wax, karité…" autocomplete="off"></label>
+        <nav class="raccourcis" id="raccourcis" aria-label="Aller à un rayon"></nav>
       </div>
     </div>
   </section>
@@ -66,7 +66,7 @@
     <div class="conteneur">
       <div class="section-tete">
         <div><span class="surtitre">Les rayons</span><h2>Cinq allées, <em class="accent">mille couleurs.</em></h2></div>
-        <p>Chaque rayon a son motif, inspiré des pagnes wax vendus à Tilène. Choisissez une allée : le catalogue se filtre tout seul.</p>
+        <p>Du gombo des Niayes au bazin brodé, chaque allée a ses couleurs. Choisissez-en une : le catalogue se filtre tout seul.</p>
       </div>
       <div class="rayons" id="rayons"></div>
     </div>
