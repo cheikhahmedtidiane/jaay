@@ -91,6 +91,10 @@ const SVG = {
   ia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
   fleche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   envoyer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>',
+  micro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>',
+  son: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.8 6.3a8.5 8.5 0 0 1 0 11.4"/></svg>',
+  muet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>',
   loupe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
 };
@@ -111,8 +115,10 @@ function illustrationDe(p) {
   return RAYONS[p.rayon]?.illus || "etoile";
 }
 /* Photos réelles (prises par l'équipe, réencodées en WebP sans métadonnées) */
-const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/mangue/, null, "mangues"], [/wax|pagne/, null, "wax"],
-  [/panier|raphia/, null, "panier"], [/karite/, null, "karite"]];
+const PHOTOS = [[/bissap/, /poudre/, "bissap-seche"], [/bissap/, null, "bissap-poudre"], [/mangue/, null, "mangues"],
+  [/bazin/, null, "bazin"], [/wax|pagne/, null, "wax"], [/panier|raphia/, null, "panier"], [/karite/, null, "karite"],
+  [/selim|diar/, null, "poivre-selim"], [/oignon/, null, "oignons"], [/calebasse/, null, "calebasse"],
+  [/thiouraye|encens/, null, "encens"]];
 function photoDe(p) {
   const n = sansAccent(p.produit || "");
   for (const [oui, non, f] of PHOTOS) if (oui.test(n) && !(non && non.test(n))) return f;
@@ -153,6 +159,10 @@ function bascule() {
 
 /* ---------- Comportements communs ---------- */
 function enteteVivant() {
+  const barre = el("div", { class: "progression", "aria-hidden": "true" });
+  document.body.prepend(barre);
+  const avance = () => barre.style.setProperty("--p", Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+  avance(); addEventListener("scroll", avance, { passive: true });
   const tete = $(".entete");
   if (tete && !tete.classList.contains("defile")) {
     const maj = () => tete.classList.toggle("defile", scrollY > 8);
@@ -186,22 +196,59 @@ function compter(elem, cible) {
 /* ---------- Assistant (widget + page dédiée) ---------- */
 const SUGGESTIONS = ["Quel est votre produit le moins cher ?", "Avez-vous du bissap à moins de 1 500 F ?",
   "Je cherche un cadeau artisanal", "Quels tissus avez-vous ?"];
+/* ---------- Voix de l'assistant ----------
+   Dictée : reconnaissance vocale du navigateur (Web Speech API), quand elle existe.
+   Lecture : synthèse vocale du navigateur, en français. Rien n'est enregistré par Jaay. */
+const Reconnaissance = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voix = {
+  active: (() => { try { return localStorage.getItem("jaay-voix") === "1"; } catch { return false; } })(),
+  lire(texte) {
+    if (!("speechSynthesis" in window) || !texte) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texte.replace(/\*\*/g, "").replace(/\bF CFA\b|\bF\b(?=\s|$|[.,;])/g, "francs CFA"));
+    u.lang = "fr-FR"; u.rate = 1.02;
+    const fr = speechSynthesis.getVoices().filter(v => v.lang?.startsWith("fr"));
+    u.voice = fr.find(v => /natural|neural|google|amelie|audrey|denise|julie/i.test(v.name)) || fr[0] || null;
+    setTimeout(() => speechSynthesis.speak(u), 60);   // Chrome perd parfois un speak() lancé juste après cancel()
+  },
+  taire() { if ("speechSynthesis" in window) speechSynthesis.cancel(); },
+};
+
 function discussion(conteneur, { avecFermer = false, onFermer } = {}) {
   const fil = el("div", { class: "fil", "aria-live": "polite" });
   const champ = el("input", { maxlength: "300", placeholder: "Posez votre question…", autocomplete: "off", "aria-label": "Votre question" });
   const bouton = el("button", { type: "submit", "aria-label": "Envoyer" }, svg("envoyer"));
-  const formulaire = el("form", { class: "saisie" }, champ, bouton);
+  const micro = Reconnaissance ? el("button", { class: "micro-chat", type: "button", "aria-label": "Dicter votre question", title: "Dicter votre question" }, svg("micro")) : null;
+  const formulaire = el("form", { class: "saisie" }, micro, champ, bouton);
+  const hautParleur = "speechSynthesis" in window ? el("button", { class: "voix-chat", type: "button" }) : null;
+  const majHautParleur = () => {
+    if (!hautParleur) return;
+    hautParleur.replaceChildren(svg(voix.active ? "son" : "muet"));
+    hautParleur.setAttribute("aria-pressed", String(voix.active));
+    hautParleur.setAttribute("aria-label", voix.active ? "Ne plus lire les réponses à voix haute" : "Lire les réponses à voix haute");
+    hautParleur.title = hautParleur.getAttribute("aria-label");
+  };
+  hautParleur?.addEventListener("click", () => {
+    voix.active = !voix.active;
+    try { localStorage.setItem("jaay-voix", voix.active ? "1" : "0"); } catch {}
+    if (!voix.active) voix.taire(); else voix.lire("Lecture à voix haute activée.");
+    majHautParleur();
+  });
+  majHautParleur();
   const sugg = el("div", { class: "suggestions" });
   const tete = el("div", { class: "chat-tete motif-tissus" },
     el("span", { class: "avatar-ia" }, svg("ia")),
     el("div", {}, el("b", { text: "Jaay, l'assistant du marché" }), el("small", { text: "Répond à partir des produits publiés" })),
+    hautParleur,
     avecFermer ? el("button", { class: "fermer-chat", type: "button", "aria-label": "Fermer", text: "✕", onclick: onFermer }) : null);
   conteneur.append(tete, fil, sugg, formulaire,
-    el("p", { class: "chat-note", text: "IA générative (Amazon Bedrock) protégée par un garde-fou : ni livraison ni remise promises." }));
+    el("p", { class: "chat-note", text: "IA générative (Amazon Bedrock) protégée par un garde-fou : ni livraison ni remise promises." + (micro ? " Dictée et lecture vocale : fonctions de votre navigateur." : "") }));
 
   const msg = (texte, qui, meta) => {
     const m = texteRiche(el("div", { class: "msg " + qui }), texte);
     if (meta) m.append(el("span", { class: "meta-msg", text: meta }));
+    if (qui.startsWith("jaay") && "speechSynthesis" in window)
+      m.append(el("button", { class: "ecouter", type: "button", "aria-label": "Écouter cette réponse", title: "Écouter", onclick: () => voix.lire(texte) }, svg("son")));
     fil.append(m); fil.scrollTop = fil.scrollHeight;
     return m;
   };
@@ -221,6 +268,7 @@ function discussion(conteneur, { avecFermer = false, onFermer } = {}) {
       const r = await poster(API.assistant, { question });
       const meta = r.issue === "bloque_garde_fou" ? "Garde-fou" : `Répondu en ${((performance.now() - t0) / 1000).toFixed(1)} s`;
       msg(r.reponse, r.issue === "bloque_garde_fou" ? "jaay refus" : "jaay", meta);
+      if (voix.active) voix.lire(r.reponse);
     } catch (e) {
       msg("Je suis momentanément indisponible. Réessayez dans un instant.", "jaay erreur");
     } finally {
@@ -228,6 +276,34 @@ function discussion(conteneur, { avecFermer = false, onFermer } = {}) {
     }
   }
   formulaire.addEventListener("submit", e => { e.preventDefault(); envoyer(champ.value); });
+
+  // Dictée : on parle, le texte s'écrit dans le champ, puis la question part toute seule
+  if (micro) {
+    let ecoute = null;
+    micro.addEventListener("click", () => {
+      if (ecoute) { ecoute.stop(); return; }
+      voix.taire();
+      ecoute = new Reconnaissance();
+      ecoute.lang = "fr-FR"; ecoute.interimResults = true; ecoute.maxAlternatives = 1;
+      let final = "";
+      ecoute.onresult = e => {
+        let provisoire = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) final += e.results[i][0].transcript; else provisoire += e.results[i][0].transcript;
+        }
+        champ.value = (final + provisoire).slice(0, 300);
+      };
+      ecoute.onerror = e => { if (e.error === "not-allowed") toast("Autorisez le micro pour dicter votre question", "ko"); };
+      ecoute.onend = () => {
+        micro.classList.remove("ecoute"); micro.setAttribute("aria-label", "Dicter votre question");
+        champ.placeholder = "Posez votre question…"; ecoute = null;
+        if (final.trim()) envoyer(final);
+      };
+      micro.classList.add("ecoute"); micro.setAttribute("aria-label", "Arrêter la dictée");
+      champ.value = ""; champ.placeholder = "Je vous écoute…";
+      ecoute.start();
+    });
+  }
   return { envoyer, champ };
 }
 function widgetAssistant() {
@@ -345,6 +421,7 @@ async function vitrine() {
     ill.append(el("span", { class: "etiquette" }, prixF(p.prix), el("small", { text: "/ " + (p.unite || "pièce") })));
     return el("button", { class: "carte", type: "button", onclick: () => ouvrirFiche(p), "aria-label": `${p.produit}, ${prixF(p.prix)}` },
       ill,
+      el("span", { class: "voir", "aria-hidden": "true" }, "Voir la fiche", svg("fleche")),
       el("div", { class: "corps" },
         el("span", { class: "rayon-mini", text: RAYONS[p.rayon]?.nom || p.rayon }),
         el("h3", { text: p.produit }),
@@ -388,6 +465,86 @@ async function vitrine() {
   }));
 
   majPuces(); afficher(); reveler();
+}
+
+/* ---------- Message vocal de la vendeuse (palier 6 : Amazon Transcribe) ----------
+   Enregistrement dans le navigateur (MediaRecorder) ou fichier audio. Le son est envoyé
+   tel quel dans S3 ; la transcription et l'extraction du prix se font côté AWS. */
+function enregistreurVocal() {
+  const bouton = $("#enregistrer"), titre = $("#vocal-titre"), aide = $("#vocal-aide"), chrono = $("#chrono");
+  const lecteur = $("#ecoute"), barres = $$("#onde i"), boite = $("#vocal"), fichierAudio = $("#fichier-vocal");
+  const DUREE_MAX = 30, FORMATS = [["audio/mp4", "mp4"], ["audio/webm;codecs=opus", "webm"], ["audio/webm", "webm"], ["audio/ogg;codecs=opus", "ogg"]];
+  let valeur = null, rec = null, flux = null, minuteur = null, anim = null, debut = 0;
+
+  const formatDe = type => {
+    type = (type || "").toLowerCase();
+    if (/mp4|m4a|aac/.test(type)) return "mp4";
+    if (/webm/.test(type)) return "webm";
+    if (/mpeg|mp3/.test(type)) return "mp3";
+    if (/ogg/.test(type)) return "ogg";
+    if (/wav/.test(type)) return "wav";
+    return null;
+  };
+  const etat = (classe, t, a) => { boite.className = "vocal " + classe; titre.textContent = t; aide.textContent = a; };
+  function garder(blob, format, libelle) {
+    valeur = { blob, format };
+    if (lecteur.src) URL.revokeObjectURL(lecteur.src);
+    lecteur.src = URL.createObjectURL(blob); lecteur.hidden = false;
+    etat("pret", "Message vocal prêt", libelle);
+    bouton.replaceChildren(svg("micro")); bouton.setAttribute("aria-label", "Réenregistrer");
+  }
+  function effacer() {
+    valeur = null; lecteur.hidden = true; lecteur.removeAttribute("src"); chrono.textContent = "0:00";
+    etat("", "Message vocal", "Appuyez et dites : produit, prix, unité");
+  }
+  async function demarrer() {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast("Votre navigateur n'enregistre pas le son : choisissez un fichier audio", "ko"); return; }
+    try { flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch { toast("Autorisez le micro pour enregistrer votre message", "ko"); return; }
+    const [mime] = FORMATS.find(([m]) => MediaRecorder.isTypeSupported(m)) || [""];
+    rec = new MediaRecorder(flux, mime ? { mimeType: mime } : {});
+    const morceaux = [];
+    rec.ondataavailable = e => e.data.size && morceaux.push(e.data);
+    rec.onstop = () => {
+      flux.getTracks().forEach(p => p.stop()); clearInterval(minuteur); cancelAnimationFrame(anim);
+      barres.forEach(b => b.style.setProperty("--h", ".15"));
+      const type = rec.mimeType || mime || "audio/webm", format = formatDe(type);
+      const blob = new Blob(morceaux, { type });
+      if (blob.size < 2000 || !format) { effacer(); toast("Message trop court, réessayez", "ko"); }
+      else garder(blob, format, `Enregistré (${chrono.textContent}) : réécoutez avant d'envoyer`);
+      rec = null;
+    };
+    // Petite onde animée pendant l'enregistrement
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const an = ctx.createAnalyser(); an.fftSize = 64;
+      ctx.createMediaStreamSource(flux).connect(an);
+      const data = new Uint8Array(an.frequencyBinCount);
+      const tour = () => { an.getByteFrequencyData(data);
+        barres.forEach((b, i) => b.style.setProperty("--h", (0.15 + data[2 + i * 2] / 300).toFixed(2)));
+        anim = requestAnimationFrame(tour); };
+      tour();
+    } catch {}
+    rec.start(); debut = Date.now();
+    etat("ecoute", "J'écoute…", "Ex. : « Bissap de Kaolack, mille deux cents francs le sachet »");
+    bouton.replaceChildren(svg("stop")); bouton.setAttribute("aria-label", "Arrêter l'enregistrement");
+    minuteur = setInterval(() => {
+      const s = Math.floor((Date.now() - debut) / 1000);
+      chrono.textContent = `0:${String(s).padStart(2, "0")}`;
+      if (s >= DUREE_MAX) rec?.stop();
+    }, 250);
+  }
+  bouton.addEventListener("click", () => rec ? rec.stop() : demarrer());
+  fichierAudio.addEventListener("change", () => {
+    const f = fichierAudio.files[0]; fichierAudio.value = "";
+    if (!f) return;
+    const format = formatDe(f.type) || formatDe(f.name.split(".").pop());
+    if (!format) { toast("Format audio non reconnu (m4a, mp3, webm, ogg ou wav)", "ko"); return; }
+    if (f.size > 10e6) { toast("Fichier trop lourd (10 Mo maximum)", "ko"); return; }
+    garder(f, format, f.name);
+  });
+  effacer();
+  return { valeur: () => valeur, effacer };
 }
 
 /* ---------- Page assistant ---------- */
@@ -515,20 +672,35 @@ function espaceVendeuse() {
     img.src = URL.createObjectURL(f);
     apercu.replaceChildren(img, el("span", { text: f.name }));
   }
+  const vocal = enregistreurVocal();
   $("#depot").addEventListener("submit", async e => {
     e.preventDefault();
-    const f = fichier.files[0], b = $("#deposer");
+    const f = fichier.files[0], b = $("#deposer"), v = vocal.valeur();
+    const produit = $("#d-produit").value.trim(), unite = $("#d-unite").value.trim();
     if (!f) { toast("Ajoutez d'abord une photo du produit", "ko"); return; }
+    if (!v && !produit) { toast("Dites le produit dans un message vocal, ou écrivez son nom", "ko"); $("#d-produit").focus(); return; }
     b.disabled = true;
     try {
-      const lien = await requete(API.photo);
+      // 1. Liens de dépôt temporaires (photo, et vocal si présent) pour un nouvel identifiant
+      const lien = await requete(API.photo + (v ? "?vocal=" + v.format : ""));
+      // 2. La fiche brouillon d'abord, puis les fichiers qui déclenchent Rekognition et Transcribe
+      const fiche = { id: lien.id, photo: lien.key, vendeuse: $("#d-vendeuse").value.trim() };
+      if (produit) fiche.produit = produit;
+      if (unite || !v) fiche.unite = unite || "pièce";
+      await poster(API.produits, fiche);
       const envoi = await fetch(lien.url, { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: f });
       if (!envoi.ok) throw new Error("photo refusée (" + envoi.status + ")");
-      await poster(API.produits, { id: lien.id, photo: lien.key, vendeuse: $("#d-vendeuse").value.trim(),
-        produit: $("#d-produit").value.trim(), unite: $("#d-unite").value.trim() || "pièce" });
-      toast("Photo reçue : Jaay analyse l'image et prépare la fiche");
-      e.target.reset(); apercu.replaceChildren(svg("photo"), el("span", { text: "Glissez une photo ici ou cliquez" }));
-      setTimeout(charger, 6000);
+      if (v) {
+        const envoiVocal = await fetch(lien.url_vocal, { method: "PUT", headers: { "Content-Type": lien.content_type_vocal },
+          body: new Blob([v.blob], { type: lien.content_type_vocal }) });
+        if (!envoiVocal.ok) throw new Error("vocal refusé (" + envoiVocal.status + ")");
+      }
+      toast(v ? "Photo et vocal reçus : Jaay transcrit votre message et prépare la fiche (environ 30 s)"
+              : "Photo reçue : Jaay analyse l'image et prépare la fiche");
+      e.target.reset(); vocal.effacer();
+      apercu.replaceChildren(svg("photo"), el("span", { text: "Glissez une photo ici ou cliquez" }));
+      // La transcription prend quelques dizaines de secondes : on recharge plusieurs fois
+      [6, 20, 40, 70].forEach(s => setTimeout(charger, s * 1000));
     } catch (err) { toast("Envoi impossible : " + err.message, "ko"); }
     finally { b.disabled = false; }
   });

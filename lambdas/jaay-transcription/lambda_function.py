@@ -7,6 +7,7 @@ from urllib.parse import unquote_plus
 import boto3
 
 transcribe = boto3.client("transcribe", region_name="us-east-1")
+s3 = boto3.client("s3", region_name="us-east-1")
 dynamo = boto3.client("dynamodb", region_name="us-east-1")
 TABLE = os.environ.get("TABLE_PRODUITS", "jaay-produits")
 VOCABULAIRE = os.environ.get("VOCABULAIRE", "jaay-vocabulaire")
@@ -75,10 +76,21 @@ def extraire(texte):
     return produit, prix, unite
 
 
+# Le vocal enregistré dans le navigateur garde le nom vocal.m4a (déclencheur S3),
+# mais son vrai format est dans le Content-Type posé par le lien de dépôt.
+FORMATS = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/x-m4a": "m4a", "audio/m4a": "m4a",
+           "audio/mpeg": "mp3", "audio/ogg": "ogg", "audio/wav": "wav"}
+
+
+def format_du_vocal(bucket, key):
+    ct = s3.head_object(Bucket=bucket, Key=key).get("ContentType", "").split(";")[0].strip().lower()
+    return FORMATS.get(ct, "m4a")
+
+
 def transcrire(bucket, key, id_):
     nom = "jaay-%s-%d" % (re.sub(r"[^0-9A-Za-z._-]", "-", id_), int(time.time()))
     transcribe.start_transcription_job(
-        TranscriptionJobName=nom, LanguageCode="fr-FR",
+        TranscriptionJobName=nom, LanguageCode="fr-FR", MediaFormat=format_du_vocal(bucket, key),
         Media={"MediaFileUri": "s3://%s/%s" % (bucket, key)},
         Settings={"VocabularyName": VOCABULAIRE})
     log(id_, etape="transcription lancée", job=nom)
@@ -107,8 +119,15 @@ def lambda_handler(event, context):
                 if v is not None:
                     sets.append("%s = :%s" % (champ, champ))
                     vals[":" + champ] = {typ: str(v)}
-            dynamo.update_item(TableName=TABLE, Key={"id": {"S": id_}},
-                               UpdateExpression="SET " + ", ".join(sets), ExpressionAttributeValues=vals)
+            # Un vocal ne modifie jamais une fiche déjà publiée ou signalée : seulement un brouillon.
+            vals[":b"] = {"S": "brouillon"}
+            try:
+                dynamo.update_item(TableName=TABLE, Key={"id": {"S": id_}},
+                                   UpdateExpression="SET " + ", ".join(sets), ExpressionAttributeValues=vals,
+                                   ConditionExpression="attribute_not_exists(statut) OR statut = :b")
+            except dynamo.exceptions.ConditionalCheckFailedException:
+                log(id_, etape="ignoré : la fiche n'est plus un brouillon")
+                continue
             log(id_, etape="jaay-produits mis à jour")
         except Exception as e:
             log(id_, etape="erreur", message=str(e))

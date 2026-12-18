@@ -449,6 +449,69 @@ dialog.fiche[open] { animation: apparait .45s var(--courbe); }
 [data-theme="dark"] .theme .lune { opacity: 1; transform: none; }
 .transition-theme, .transition-theme *, .transition-theme *::before, .transition-theme *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important; }
 
+/* Galerie « Au fil des allées » (mosaïque) */
+.galerie { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 1rem; }
+.galerie figure { position: relative; margin: 0; border-radius: var(--r-m); overflow: hidden; box-shadow: var(--ombre-1); isolation: isolate; }
+.galerie img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--courbe), filter .6s; }
+.galerie figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 8, 30, .7), transparent 55%); opacity: .85; transition: opacity .5s; }
+.galerie figcaption { position: absolute; left: 1rem; bottom: .9rem; z-index: 1; color: #fff; font: 600 .78rem/1 var(--f-etiquette); letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: .55rem; }
+.galerie figcaption::before { content: ""; width: 18px; height: 2px; background: var(--safran); transition: width .5s var(--courbe); }
+.galerie figure:hover img { transform: scale(1.07); }
+.galerie figure:hover figcaption::before { width: 34px; }
+.galerie .g1 { grid-column: span 2; grid-row: span 2; }
+.galerie .g2 { grid-column: span 2; }
+.galerie .g4 { grid-row: span 2; }
+.galerie .g5 { grid-column: span 2; }
+.credit-photos { margin: .9rem 0 0; font-size: .8rem; color: var(--gris); text-align: right; }
+@media (max-width: 860px) { .galerie { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; } .galerie .g4 { grid-row: span 1; } .galerie .g5 { grid-column: span 2; } }
+
+/* Survol des cartes : pastille « Voir la fiche » */
+.carte .voir { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .85rem; border-radius: 999px; background: rgba(15, 13, 36, .78); color: #fff; backdrop-filter: blur(6px); font: 600 .75rem/1 var(--f-etiquette); letter-spacing: .08em; text-transform: uppercase; opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .45s var(--courbe); }
+.carte .voir svg { width: 14px; height: 14px; }
+.carte:hover .voir, .carte:focus-visible .voir { opacity: 1; transform: none; }
+
+/* Barre de progression de lecture */
+.progression { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--safran), var(--bissap-vif)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+
+/* Message vocal de la vendeuse */
+.vocal { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "m t c" "m o o"; align-items: center; gap: .2rem .9rem; padding: .9rem 1rem; border-radius: var(--r-m); background: var(--sable); margin-bottom: .6rem; transition: background .3s, box-shadow .3s; }
+.vocal .micro { grid-area: m; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: var(--bissap); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 22px -8px rgba(163, 18, 58, .6); transition: transform .25s var(--courbe), background .25s; }
+.vocal .micro:hover { transform: scale(1.06); }
+.vocal .micro svg { width: 24px; height: 24px; }
+.vocal .vocal-texte { grid-area: t; min-width: 0; }
+.vocal .vocal-texte b { display: block; font: 700 1rem/1.2 var(--f-titre); }
+.vocal .vocal-texte small { color: var(--gris); font-size: .8rem; }
+.vocal .chrono { grid-area: c; font: 700 .95rem/1 var(--f-etiquette); color: var(--gris); font-variant-numeric: tabular-nums; }
+.onde { grid-area: o; display: flex; align-items: center; gap: 3px; height: 22px; }
+.onde i { flex: 1; height: 100%; border-radius: 3px; background: var(--bissap); opacity: .35; transform: scaleY(var(--h, .15)); transition: transform .08s linear; }
+.vocal.ecoute { background: color-mix(in srgb, var(--bissap) 12%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bissap) 45%, transparent); }
+.vocal.ecoute .micro { animation: pulsation 1.4s infinite; background: var(--bissap-vif); }
+.vocal.ecoute .onde i { opacity: 1; }
+.vocal.ecoute .chrono { color: var(--accent-texte); }
+.vocal.pret { background: color-mix(in srgb, var(--feuille) 12%, var(--surface)); }
+.vocal.pret .micro { background: var(--feuille); box-shadow: 0 10px 22px -8px rgba(29, 122, 85, .55); }
+.vocal.pret .onde i { background: var(--feuille); opacity: .5; }
+@keyframes pulsation { 0% { box-shadow: 0 0 0 0 rgba(214, 31, 79, .55); } 100% { box-shadow: 0 0 0 16px rgba(214, 31, 79, 0); } }
+#ecoute { width: 100%; height: 40px; margin: 0 0 .5rem; }
+.lien-fichier { display: block; font-size: .82rem; color: var(--gris); margin: 0 0 1.1rem; cursor: pointer; }
+.lien-fichier u { color: var(--accent-texte); }
+.lien-fichier input { display: none; }
+
+/* Voix dans le chat */
+.saisie .micro-chat { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; cursor: pointer; background: var(--sable); color: var(--encre); display: grid; place-items: center; transition: background .2s, color .2s; }
+.saisie .micro-chat svg { width: 20px; height: 20px; }
+.saisie .micro-chat:hover { background: var(--ligne); }
+.saisie .micro-chat.ecoute { background: var(--bissap-vif); color: #fff; animation: pulsation 1.4s infinite; }
+.voix-chat { margin-left: auto; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.voix-chat svg { width: 18px; height: 18px; }
+.voix-chat[aria-pressed="true"] { background: var(--safran); color: var(--nuit); }
+.voix-chat + .fermer-chat { margin-left: .4rem; }
+.msg { position: relative; }
+.msg .ecouter { display: inline-grid; place-items: center; vertical-align: middle; width: 26px; height: 26px; margin: .35rem 0 0; border-radius: 50%; border: 0; background: var(--sable); color: var(--gris); cursor: pointer; opacity: .75; transition: opacity .2s, color .2s; }
+.msg .ecouter svg { width: 14px; height: 14px; }
+.msg .ecouter:hover { opacity: 1; color: var(--accent-texte); }
+.msg .meta-msg + .ecouter { margin-left: 0; }
+
 /* ---------- Mode sombre : « Tilène la nuit » ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
@@ -488,6 +551,10 @@ dialog.fiche[open] { animation: apparait .45s var(--courbe); }
 [data-theme="dark"] .logo img { filter: drop-shadow(0 0 10px rgba(242,168,29,.25)); }
 [data-theme="dark"] .tri { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f3eee6' stroke-width='2' fill='none'/%3E%3C/svg%3E"); }
 [data-theme="dark"] .recherche input:focus, [data-theme="dark"] .champ input:focus, [data-theme="dark"] .champ textarea:focus { border-color: var(--safran); box-shadow: 0 0 0 4px rgba(242, 168, 29, .15); }
+[data-theme="dark"] .illus.photo .cadre img, [data-theme="dark"] .galerie img { filter: brightness(.88) saturate(1.05); }
+[data-theme="dark"] .galerie figure { box-shadow: 0 0 0 1px #262250, var(--ombre-1); }
+[data-theme="dark"] .vocal { background: #17143a; }
+[data-theme="dark"] .saisie .micro-chat, [data-theme="dark"] .msg .ecouter { background: #241f55; }
 [data-theme="dark"] ::selection { background: var(--bissap-vif); color: #fff; }
 
 /* ---------- Apparition au défilement ---------- */

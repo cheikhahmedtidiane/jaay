@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws https://4tragqz5nwnetmqz3fehog2nxu0qrdel.lambda-url.us-east-1.on.aws https://ixtuaovf2adc4cp6cdbe7wxgbe0yxacs.lambda-url.us-east-1.on.aws https://jaay-equipe3-medias-851844343568.s3.amazonaws.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws https://4tragqz5nwnetmqz3fehog2nxu0qrdel.lambda-url.us-east-1.on.aws https://ixtuaovf2adc4cp6cdbe7wxgbe0yxacs.lambda-url.us-east-1.on.aws https://jaay-equipe3-medias-851844343568.s3.amazonaws.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#16123a">
 <title>Jaay · Espace vendeuse</title>
@@ -58,16 +58,24 @@
         <div class="produits-vendeuse" id="liste" aria-live="polite"></div>
         <form class="depot" id="depot">
           <span class="surtitre">Nouveau produit</span>
-          <h2>Une photo suffit</h2>
-          <p>Jaay reconnaît le produit, propose le rayon et prépare la fiche. Vous la validez ensuite.</p>
+          <h2>Une photo, un vocal</h2>
+          <p>Photographiez le produit, puis dites son nom, son prix et l'unité. Jaay range la photo, transcrit votre voix et prépare la fiche. Vous la validez ensuite.</p>
           <div class="zone-photo" id="zone-photo" tabindex="0" role="button" aria-label="Choisir une photo">
             <input type="file" id="photo" accept="image/jpeg">
             <div id="apercu"><span data-svg="photo"></span><span>Glissez une photo ici ou cliquez</span></div>
           </div>
+          <div class="vocal" id="vocal">
+            <button class="micro" id="enregistrer" type="button" aria-label="Enregistrer un message vocal"></button>
+            <div class="vocal-texte"><b id="vocal-titre">Message vocal</b><small id="vocal-aide">Appuyez et dites : produit, prix, unité</small></div>
+            <div class="onde" id="onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="chrono" id="chrono" aria-live="off">0:00</span>
+          </div>
+          <audio id="ecoute" controls hidden></audio>
+          <label class="lien-fichier">ou <u>choisir un fichier audio</u> (m4a, mp3…)<input type="file" id="fichier-vocal" accept="audio/*"></label>
           <label class="champ"><span>Votre prénom</span><input id="d-vendeuse" maxlength="40" required placeholder="Awa"></label>
-          <label class="champ"><span>Produit</span><input id="d-produit" maxlength="80" required placeholder="Bissap séché de Kaolack"></label>
+          <label class="champ"><span>Produit</span><input id="d-produit" maxlength="80" placeholder="Facultatif si vous l'avez dit dans le vocal"></label>
           <label class="champ"><span>Unité</span><input id="d-unite" maxlength="20" placeholder="sachet, kg, pièce…"></label>
-          <button class="btn bissap" id="deposer" type="submit">Envoyer la photo <span data-svg="fleche"></span></button>
+          <button class="btn bissap" id="deposer" type="submit">Envoyer à Jaay <span data-svg="fleche"></span></button>
         </form>
       </div>
     </div>
