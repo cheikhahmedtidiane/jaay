@@ -1,30 +1,30 @@
 # Jaay — une vitrine intelligente pour les vendeuses du marché Tilène
 
 <p align="center">
-  <strong>Valoriser le commerce local grâce au cloud et à l’intelligence artificielle.</strong><br/>
-  Une expérience de publication de produits pensée pour être simple, accessible et contrôlée par les vendeuses.
+ <strong>Valoriser le commerce local grâce au cloud et à l’intelligence artificielle.</strong><br/>
+ Une expérience de publication de produits pensée pour être simple, accessible et contrôlée par les vendeuses.
 </p>
 
 <p align="center">
-  <a href="https://github.com/cheikhahmedtidiane/jaay"><img src="https://img.shields.io/badge/Projet-Jaay-0D9488?style=for-the-badge" alt="Projet Jaay"/></a>
-  <img src="https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws" alt="AWS"/>
-  <img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python" alt="Python 3.12"/>
-  <img src="https://img.shields.io/badge/Région-us--east--1-232F3E?style=for-the-badge&logo=amazonaws" alt="Région AWS"/>
-  <img src="https://img.shields.io/badge/Statut-Projet%20en%20construction-blueviolet?style=for-the-badge" alt="Projet en construction"/>
+ <a href="https://github.com/cheikhahmedtidiane/jaay"><img src="https://img.shields.io/badge/Projet-Jaay-0D9488?style=for-the-badge" alt="Projet Jaay"/></a>
+ <img src="https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws" alt="AWS"/>
+ <img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python" alt="Python 3.12"/>
+ <img src="https://img.shields.io/badge/Région-us--east--1-232F3E?style=for-the-badge&logo=amazonaws" alt="Région AWS"/>
+ <img src="https://img.shields.io/badge/Statut-Projet%20en%20construction-blueviolet?style=for-the-badge" alt="Projet en construction"/>
 </p>
 
 <p align="center">
-  <a href="#-présentation">Présentation</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-parcours-de-développement">Développement</a> •
-  <a href="#-résultats-techniques">Résultats</a> •
-  <a href="#-installation-et-déploiement">Déploiement</a> •
-  <a href="#-équipe">Équipe</a>
+ <a href="#présentation">Présentation</a> •
+ <a href="#architecture">Architecture</a> •
+ <a href="#parcours-de-développement">Développement</a> •
+ <a href="#résultats-techniques">Résultats</a> •
+ <a href="#installation-et-déploiement">Déploiement</a> •
+ <a href="#équipe">Équipe</a>
 </p>
 
 ---
 
-## 📌 Présentation
+## Présentation
 
 **Jaay** signifie « vendre » en wolof. Le projet imagine une vitrine numérique destinée aux vendeuses du marché Tilène, à Dakar, afin de faciliter la mise en ligne de leurs produits et de rendre leur offre plus visible.
 
@@ -34,7 +34,7 @@ Jaay est développé comme un projet cloud évolutif, organisé en paliers. Il p
 
 > **Contexte :** projet pédagogique réalisé dans le cadre du programme Data & IA d’Orange Digital Center, en équipe de trois personnes (décembre 2026). Les données et exemples de test sont fictifs ou préparés pour les démonstrations.
 
-### 🎯 Problématique
+### Problématique
 
 De nombreuses vendeuses disposent de produits et d’un savoir-faire commercial, mais la création de fiches numériques détaillées peut être chronophage : prendre des photos, saisir les noms, les prix, les unités et rédiger des descriptions.
 
@@ -53,7 +53,7 @@ Jaay explore une approche où les services cloud et l’IA réduisent cette char
 
 ---
 
-## 🧭 Parcours utilisateur cible
+## Parcours utilisateur cible
 
 Le parcours complet visé à la fin des différents paliers est le suivant :
 
@@ -61,8 +61,8 @@ Le parcours complet visé à la fin des différents paliers est le suivant :
 2. Elle ajoute une photo et un message vocal décrivant son produit et son prix.
 3. Les fichiers sont déposés dans un compartiment Amazon S3 privé.
 4. Des événements S3 déclenchent les traitements adaptés :
-   - l’image est analysée par Amazon Rekognition ;
-   - le message vocal est destiné à être transcrit par Amazon Transcribe.
+ - l’image est analysée par Amazon Rekognition ;
+ - le message vocal est destiné à être transcrit par Amazon Transcribe.
 5. Les résultats enrichissent la fiche produit dans Amazon DynamoDB.
 6. Amazon Bedrock doit ensuite aider à rédiger une description à partir des informations collectées.
 7. La vendeuse relit et valide la fiche avant publication.
@@ -72,7 +72,7 @@ Le parcours complet visé à la fin des différents paliers est le suivant :
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### Vue d’ensemble de l’architecture cible
 
@@ -80,29 +80,29 @@ Le diagramme ci-dessous représente le parcours fonctionnel visé. Il distingue 
 
 ```mermaid
 flowchart TD
-    V["Vendeuse"] --> UI["Vitrine web"]
-    UI --> S3["Amazon S3<br/>Stockage privé des médias"]
+ V["Vendeuse"] --> UI["Vitrine web"]
+ UI --> S3["Amazon S3<br/>Stockage privé des médias"]
 
-    S3 -->|photo.jpg| EVT1["Événement S3"]
-    EVT1 --> L1["AWS Lambda<br/>jaay-rekognition"]
-    L1 --> R["Amazon Rekognition<br/>Labels + modération"]
-    R --> MAP["Correspondance<br/>vers les rayons Jaay"]
-    MAP --> DB[("Amazon DynamoDB<br/>jaay-produits")]
+ S3 -->|photo.jpg| EVT1["Événement S3"]
+ EVT1 --> L1["AWS Lambda<br/>jaay-rekognition"]
+ L1 --> R["Amazon Rekognition<br/>Labels + modération"]
+ R --> MAP["Correspondance<br/>vers les rayons Jaay"]
+ MAP --> DB[("Amazon DynamoDB<br/>jaay-produits")]
 
-    S3 -.->|vocal.m4a| EVT2["Événement S3"]
-    EVT2 -.-> L2["AWS Lambda<br/>Traitement vocal prévu"]
-    L2 -.-> TR["Amazon Transcribe"]
-    TR -.-> DB
+ S3 -.->|vocal.m4a| EVT2["Événement S3"]
+ EVT2 -.-> L2["AWS Lambda<br/>Traitement vocal prévu"]
+ L2 -.-> TR["Amazon Transcribe"]
+ TR -.-> DB
 
-    DB -.-> BR["Amazon Bedrock<br/>Description assistée"]
-    BR -.-> REVIEW["Relecture et validation<br/>par la vendeuse"]
-    REVIEW -.-> PUB["Publication du produit"]
+ DB -.-> BR["Amazon Bedrock<br/>Description assistée"]
+ BR -.-> REVIEW["Relecture et validation<br/>par la vendeuse"]
+ REVIEW -.-> PUB["Publication du produit"]
 
-    PUB -.-> CDN["Amazon CloudFront"]
-    CDN -.-> UI
+ PUB -.-> CDN["Amazon CloudFront"]
+ CDN -.-> UI
 
-    CW["Amazon CloudWatch<br/>Journaux et diagnostic"] -.-> L1
-    CW -.-> L2
+ CW["Amazon CloudWatch<br/>Journaux et diagnostic"] -.-> L1
+ CW -.-> L2
 ```
 
 *Les traits pleins représentent le flux Rekognition documenté dans le dépôt. Les traits pointillés représentent les intégrations prévues ou à finaliser dans les paliers suivants.*
@@ -135,7 +135,7 @@ flowchart TD
 
 ---
 
-## 🚀 Parcours de développement
+## Parcours de développement
 
 Le projet est structuré en sept paliers fonctionnels. Le statut ci-dessous reflète les éléments présents dans le dépôt public sur la branche `main` au moment de cette mise à jour. Un palier documenté n’implique pas nécessairement que toute l’application finale soit déjà intégrée.
 
@@ -163,7 +163,7 @@ Travaux documentés :
 
 Une démonstration de refus d’accès est documentée : un utilisateur en lecture seule ne peut pas supprimer un utilisateur IAM. Cela illustre le principe du refus implicite lorsqu’aucune politique n’autorise l’action.
 
-📄 Documentation : [preuve du palier 1](docs/preuves/palier1.md) · [politique IAM développeur](iam/jaay-dev-iam.json)
+ Documentation : [preuve du palier 1](docs/preuves/palier1.md) · [politique IAM développeur](iam/jaay-dev-iam.json)
 
 ### Palier 2 — Première vitrine sur EC2
 
@@ -178,7 +178,7 @@ Travaux documentés :
 
 Cette étape a servi de base d’apprentissage. L’instance a ensuite été **résiliée** au profit de l’architecture S3 + CloudFront du palier 3.
 
-📄 Documentation : [preuve du palier 2](docs/preuves/palier2.md) · [script User Data](palier2-ec2/user-data.sh)
+ Documentation : [preuve du palier 2](docs/preuves/palier2.md) · [script User Data](palier2-ec2/user-data.sh)
 
 ### Palier 3 — Vitrine statique avec S3 et CloudFront
 
@@ -193,7 +193,7 @@ Travaux documentés :
 
 **Vitrine de démonstration :** [https://d32pj2anlnzatp.cloudfront.net](https://d32pj2anlnzatp.cloudfront.net)
 
-📄 Documentation : [preuve du palier 3](docs/preuves/palier3.md) · [page HTML](vitrine/index.html)
+ Documentation : [preuve du palier 3](docs/preuves/palier3.md) · [page HTML](vitrine/index.html)
 
 ### Palier 4 — Catalogue et contrat de données
 
@@ -210,7 +210,7 @@ La table de référence est `jaay-produits`. Le contrat documenté prévoit nota
 
 **Décision technique importante :** les traitements doivent utiliser `UpdateItem` plutôt que remplacer l’élément complet avec `PutItem`. Ainsi, le traitement de la photo et celui du vocal peuvent enrichir le même produit sans s’écraser mutuellement.
 
-📄 Documentation : [contrat de données](docs/contrat-donnees.md) · [architecture](docs/architecture.md)
+ Documentation : [contrat de données](docs/contrat-donnees.md) · [architecture](docs/architecture.md)
 
 ### Palier 5 — Jaay voit : analyse intelligente des images
 
@@ -220,8 +220,8 @@ Flux implémenté et documenté :
 1. Une photo `entrees/<id>/photo.jpg` est déposée dans S3.
 2. Une notification `ObjectCreated` déclenche la fonction Lambda `jaay-rekognition`.
 3. La fonction appelle Amazon Rekognition :
-   - `DetectLabels` pour identifier les étiquettes visuelles ;
-   - `DetectModerationLabels` pour détecter les contenus à signaler.
+ - `DetectLabels` pour identifier les étiquettes visuelles ;
+ - `DetectModerationLabels` pour détecter les contenus à signaler.
 4. Le module `rayons.py` associe les étiquettes aux cinq rayons métier.
 5. La fonction met à jour la fiche dans DynamoDB.
 6. La fiche reste en brouillon si une catégorie est proposée ; elle est signalée si l’image est inappropriée ou si aucun rayon suffisamment fiable n’est identifié.
@@ -258,7 +258,7 @@ Ce résultat est une mesure sur un petit jeu de test préparé pour le projet. I
 
 Cette expérimentation a également mis en évidence les limites d’un modèle généraliste face à des produits et contextes locaux : Rekognition peut reconnaître des motifs, des fleurs ou des objets proches sans identifier le nom culturel ou commercial exact du produit. C’est pourquoi la validation humaine est conservée dans le parcours.
 
-📄 Documentation et analyse : [preuve du palier 5](docs/preuves/palier5.md) · [résultats CSV](tests/resultats/) · [photos de test](tests/photos/)
+ Documentation et analyse : [preuve du palier 5](docs/preuves/palier5.md) · [résultats CSV](tests/resultats/) · [photos de test](tests/photos/)
 
 **Code :** [Lambda](lambdas/jaay-rekognition/lambda_function.py) · [correspondance des rayons](lambdas/jaay-rekognition/rayons.py)
 
@@ -277,7 +277,7 @@ Intégration cible :
 
 Le dépôt contient déjà un vocabulaire métier et une politique IAM associée au traitement vocal. Le code complet de la Lambda et les preuves de validation restent à intégrer/documenter.
 
-📄 Ressources : [vocabulaire Jaay](infra/vocabulaire-jaay.txt) · [politique IAM Transcribe](iam/jaay-lambda-transcription-policy.json)
+ Ressources : [vocabulaire Jaay](infra/vocabulaire-jaay.txt) · [politique IAM Transcribe](iam/jaay-lambda-transcription-policy.json)
 
 ### Palier 7 — Jaay parle : génération de descriptions avec Bedrock
 
@@ -294,7 +294,7 @@ Ce palier est une évolution prévue et ne doit pas être considéré comme une 
 
 ---
 
-## 🧪 Résultats techniques et démarche expérimentale
+## Résultats techniques et démarche expérimentale
 
 Le palier Rekognition illustre une démarche de développement orientée mesure :
 
@@ -312,7 +312,7 @@ Les ajustements de la table de correspondance ont notamment consisté à réduir
 
 ---
 
-## 🧰 Technologies, outils et environnement
+## Technologies, outils et environnement
 
 | Catégorie | Outils / technologies |
 |---|---|
@@ -331,48 +331,48 @@ Les ajustements de la table de correspondance ont notamment consisté à réduir
 
 ---
 
-## 📂 Structure du dépôt
+## Structure du dépôt
 
 ```text
 jaay/
 ├── docs/
-│   ├── architecture.md              # Architecture cible et flux métier
-│   ├── contrat-donnees.md           # Schéma logique des produits DynamoDB
-│   ├── couts.md                     # Suivi des dépenses AWS
-│   └── preuves/
-│       ├── palier1.md               # Sécurité et gouvernance
-│       ├── palier2.md               # Première vitrine EC2
-│       ├── palier3.md               # S3 et CloudFront
-│       ├── palier5.md               # Rekognition, tests et résultats
-│       └── *.png                    # Captures de démonstration
+│ ├── architecture.md # Architecture cible et flux métier
+│ ├── contrat-donnees.md # Schéma logique des produits DynamoDB
+│ ├── couts.md # Suivi des dépenses AWS
+│ └── preuves/
+│ ├── palier1.md # Sécurité et gouvernance
+│ ├── palier2.md # Première vitrine EC2
+│ ├── palier3.md # S3 et CloudFront
+│ ├── palier5.md # Rekognition, tests et résultats
+│ └── *.png # Captures de démonstration
 ├── iam/
-│   ├── confiance-lambda.json
-│   ├── jaay-dev-iam.json
-│   ├── jaay-lambda-transcription-policy.json
-│   └── palier5-rekognition-politique.json
+│ ├── confiance-lambda.json
+│ ├── jaay-dev-iam.json
+│ ├── jaay-lambda-transcription-policy.json
+│ └── palier5-rekognition-politique.json
 ├── infra/
-│   └── vocabulaire-jaay.txt         # Vocabulaire métier pour la transcription
+│ └── vocabulaire-jaay.txt # Vocabulaire métier pour la transcription
 ├── lambdas/
-│   └── jaay-rekognition/
-│       ├── lambda_function.py       # Traitement événementiel des photos
-│       └── rayons.py                # Mapping labels -> rayons Jaay
+│ └── jaay-rekognition/
+│ ├── lambda_function.py # Traitement événementiel des photos
+│ └── rayons.py # Mapping labels -> rayons Jaay
 ├── palier2-ec2/
-│   └── user-data.sh                 # Initialisation nginx sur EC2
+│ └── user-data.sh # Initialisation nginx sur EC2
 ├── scripts/
-│   ├── palier5-deployer.ps1         # Déploiement du palier Rekognition
-│   └── palier5-tester.ps1           # Campagne de tests des photos
+│ ├── palier5-deployer.ps1 # Déploiement du palier Rekognition
+│ └── palier5-tester.ps1 # Campagne de tests des photos
 ├── tests/
-│   ├── photos/                      # Jeu d’images de validation
-│   ├── resultats/                   # Résultats CSV des campagnes
-│   └── vocaux/                      # Exemple de message vocal
+│ ├── photos/ # Jeu d’images de validation
+│ ├── resultats/ # Résultats CSV des campagnes
+│ └── vocaux/ # Exemple de message vocal
 ├── vitrine/
-│   └── index.html                   # Site statique
+│ └── index.html # Site statique
 └── README.md
 ```
 
 ---
 
-## ⚙️ Installation et déploiement
+## Installation et déploiement
 
 ### Prérequis
 
@@ -446,7 +446,7 @@ Pour supprimer les objets et éléments DynamoDB de test créés par ce script :
 
 ---
 
-## 🔐 Sécurité, fiabilité et maîtrise des coûts
+## Sécurité, fiabilité et maîtrise des coûts
 
 La sécurité et la maîtrise des coûts sont des axes de conception, pas des ajouts de dernière minute.
 
@@ -486,21 +486,21 @@ Les coûts réels dépendent de la région, du volume de médias, du nombre d’
 
 ---
 
-## 👥 Équipe
+## Équipe
 
 Projet réalisé par une équipe de trois personnes, avec une répartition des responsabilités par domaine afin de faciliter le travail en parallèle.
 
 | Rôle | Périmètre de responsabilité | Paliers principaux |
 |---|---|---|
-| **A — Sécurité et coûts** | IAM, gouvernance des accès, suivi budgétaire, analyse d’images et Rekognition | 1 et 5 |
-| **B — Infrastructure web** | Hébergement, réseau d’accès, stockage, distribution web, observabilité et traitement vocal | 2, 3 et 6 |
-| **C — Données et intégration IA** | Modèle de données, intégration applicative, génération de contenu et documentation du dépôt | 4 et 7 |
+| **Rôle A — Cheikh Ahmed Tidiane Ciss** | Sécurité et coûts : IAM, gouvernance des accès, suivi budgétaire, analyse d’images et Rekognition | 1 et 5 |
+| **Rôle B — Khadidiatou Gueye** | Infrastructure web : hébergement, réseau d’accès, stockage, distribution web, observabilité et traitement vocal | 2, 3 et 6 |
+| **Rôle C — Rokhaya Coumba Diouf** | Données et intégration IA : modèle de données, intégration applicative, génération de contenu et documentation du dépôt | 4 et 7 |
 
 La répartition permet à chaque membre de développer une expertise, tout en s’appuyant sur des contrats communs — notamment le schéma DynamoDB — pour garantir l’intégration des composants.
 
 ---
 
-## 🗺️ Feuille de route
+## Feuille de route
 
 Les prochaines étapes de consolidation du projet sont :
 
@@ -515,7 +515,7 @@ Les prochaines étapes de consolidation du projet sont :
 
 ---
 
-## 📚 Documentation complémentaire
+## Documentation complémentaire
 
 | Document | Contenu |
 |---|---|
@@ -529,7 +529,7 @@ Les prochaines étapes de consolidation du projet sont :
 
 ---
 
-## 💡 Ce que ce projet démontre
+## Ce que ce projet démontre
 
 Jaay est un projet pratique qui met en évidence plusieurs compétences recherchées dans les métiers du cloud, de la data et de l’IA :
 
@@ -547,11 +547,11 @@ Jaay est un projet pratique qui met en évidence plusieurs compétences recherch
 
 ---
 
-## 📬 Contact et dépôt
+## Contact et dépôt
 
 - **Dépôt GitHub :** [cheikhahmedtidiane/jaay](https://github.com/cheikhahmedtidiane/jaay)
 - **Vitrine de démonstration :** [jaay — CloudFront](https://d32pj2anlnzatp.cloudfront.net)
 
 <p align="center">
-  <strong>Jaay — Le commerce local, augmenté par le cloud et l’intelligence artificielle.</strong>
+ <strong>Jaay — Le commerce local, augmenté par le cloud et l’intelligence artificielle.</strong>
 </p>
