@@ -492,11 +492,11 @@ Projet réalisé par une équipe de trois personnes, avec une répartition des r
 
 | Rôle | Périmètre de responsabilité | Paliers principaux |
 |---|---|---|
-| **Rôle A — Cheikh Ahmed Tidiane Ciss** | Sécurité et coûts : IAM, gouvernance des accès, suivi budgétaire, analyse d’images et Rekognition | 1 et 5 |
+| **Rôle A — Cheikh Ahmed Tidiane Ciss** | Sécurité et coûts : IAM, gouvernance des accès, suivi budgétaire, analyse d’images avec Rekognition et génération assistée avec Bedrock | 1, 5 et 7 |
 | **Rôle B — Khadidiatou Gueye** | Infrastructure web : hébergement, réseau d’accès, stockage, distribution web, observabilité et traitement vocal | 2, 3 et 6 |
-| **Rôle C — Rokhaya Coumba Diouf** | Données et intégration IA : modèle de données, intégration applicative, génération de contenu et documentation du dépôt | 4 et 7 |
+| **Rôle C — Rokhaya Coumba Diouf** | Données : modèle de données et intégration applicative du catalogue produits | 4 |
 
-La répartition permet à chaque membre de développer une expertise, tout en s’appuyant sur des contrats communs — notamment le schéma DynamoDB — pour garantir l’intégration des composants.
+La répartition permet à chaque membre de développer une expertise, tout en s’appuyant sur des contrats communs — notamment le schéma DynamoDB — pour garantir l’intégration des composants. Le rôle A a également pris en charge le palier 7 consacré à Amazon Bedrock et à la génération assistée des descriptions produits.
 
 ---
 
