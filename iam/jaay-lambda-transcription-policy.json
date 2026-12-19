@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LireLeVocal",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::jaay-site-equipe3-ckr/entrees/*"
+    },
+    {
+      "Sid": "LancerEtSuivreTranscribe",
+      "Effect": "Allow",
+      "Action": ["transcribe:StartTranscriptionJob", "transcribe:GetTranscriptionJob"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MettreAJourSonProduit",
+      "Effect": "Allow",
+      "Action": "dynamodb:UpdateItem",
+      "Resource": "arn:aws:dynamodb:us-east-1:502663752660:table/jaay-produits"
+    }
+  ]
+}
