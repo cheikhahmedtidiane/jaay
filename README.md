@@ -191,7 +191,7 @@ Travaux documentés :
 - accès HTTPS à la vitrine ;
 - résiliation de l’instance EC2 de démonstration.
 
-**Vitrine de démonstration :** [https://d32pj2anlnzatp.cloudfront.net](https://d32pj2anlnzatp.cloudfront.net)
+**Vitrine de démonstration :** [https://dttt9vl59j5zc.cloudfront.net/](https://dttt9vl59j5zc.cloudfront.net/)
 
  Documentation : [preuve du palier 3](docs/preuves/palier3.md) · [page HTML](vitrine/index.html)
 
@@ -550,7 +550,7 @@ Jaay est un projet pratique qui met en évidence plusieurs compétences recherch
 ## Contact et dépôt
 
 - **Dépôt GitHub :** [cheikhahmedtidiane/jaay](https://github.com/cheikhahmedtidiane/jaay)
-- **Vitrine de démonstration :** [jaay — CloudFront](https://d32pj2anlnzatp.cloudfront.net)
+- **Vitrine de démonstration :** [jaay — CloudFront](https://dttt9vl59j5zc.cloudfront.net/)
 
 <p align="center">
  <strong>Jaay — Le commerce local, augmenté par le cloud et l’intelligence artificielle.</strong>
