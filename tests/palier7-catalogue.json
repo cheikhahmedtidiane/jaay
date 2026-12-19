@@ -1,0 +1,156 @@
+[
+ {
+  "id": "demo7-bissap-kaolack",
+  "produit": "Bissap séché de Kaolack",
+  "vendeuse": "awa",
+  "rayon": "epices",
+  "prix": 1200,
+  "unite": "sachet",
+  "transcription": "Bissap rouge de Kaolack, bien séché, mille deux cents francs le sachet.",
+  "etiquettes": [
+   "Flower",
+   "Petal",
+   "Herbal"
+  ]
+ },
+ {
+  "id": "demo7-bissap-poudre",
+  "produit": "Bissap en poudre",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 1800,
+  "unite": "sachet",
+  "transcription": "Bissap en poudre, prêt pour le jus, mille huit cents le sachet.",
+  "etiquettes": [
+   "Powder",
+   "Spice",
+   "Food"
+  ]
+ },
+ {
+  "id": "demo7-poivre-selim",
+  "produit": "Poivre de Sélim (diar)",
+  "vendeuse": "fatou",
+  "rayon": "epices",
+  "prix": 500,
+  "unite": "tas",
+  "transcription": "Diar pour le café Touba, cinq cents francs le tas.",
+  "etiquettes": [
+   "Spice",
+   "Seed",
+   "Food"
+  ]
+ },
+ {
+  "id": "demo7-mangues",
+  "produit": "Mangues Kent de Casamance",
+  "vendeuse": "mariama",
+  "rayon": "fruits-legumes",
+  "prix": 1000,
+  "unite": "kg",
+  "transcription": "Mangues Kent de Casamance, bien mûres, mille francs le kilo.",
+  "etiquettes": [
+   "Mango",
+   "Fruit",
+   "Produce"
+  ]
+ },
+ {
+  "id": "demo7-oignons",
+  "produit": "Oignons de Potou",
+  "vendeuse": "mariama",
+  "rayon": "fruits-legumes",
+  "prix": 600,
+  "unite": "kg",
+  "transcription": "Oignons de Potou, six cents le kilo.",
+  "etiquettes": [
+   "Onion",
+   "Vegetable",
+   "Produce"
+  ]
+ },
+ {
+  "id": "demo7-wax-hollandais",
+  "produit": "Pagne wax hollandais",
+  "vendeuse": "ndeye",
+  "rayon": "tissus",
+  "prix": 15000,
+  "unite": "pièce de 6 yards",
+  "transcription": "Wax hollandais, six yards, quinze mille francs la pièce.",
+  "etiquettes": [
+   "Pattern",
+   "Textile",
+   "Home Decor"
+  ]
+ },
+ {
+  "id": "demo7-bazin",
+  "produit": "Bazin riche brodé",
+  "vendeuse": "ndeye",
+  "rayon": "tissus",
+  "prix": 25000,
+  "unite": "pièce",
+  "transcription": "Bazin riche brodé main, vingt-cinq mille la pièce.",
+  "etiquettes": [
+   "Textile",
+   "Clothing",
+   "Silk"
+  ]
+ },
+ {
+  "id": "demo7-panier",
+  "produit": "Panier tressé en paille",
+  "vendeuse": "coumba",
+  "rayon": "artisanat",
+  "prix": 3500,
+  "unite": "pièce",
+  "transcription": "Panier tressé à la main, trois mille cinq cents francs.",
+  "etiquettes": [
+   "Basket",
+   "Woven",
+   "Handicraft"
+  ]
+ },
+ {
+  "id": "demo7-calebasse",
+  "produit": "Calebasse décorée",
+  "vendeuse": "coumba",
+  "rayon": "artisanat",
+  "prix": 4500,
+  "unite": "pièce",
+  "transcription": "Calebasse gravée et décorée, quatre mille cinq cents.",
+  "etiquettes": [
+   "Bowl",
+   "Art",
+   "Handicraft"
+  ]
+ },
+ {
+  "id": "demo7-karite",
+  "produit": "Beurre de karité pur",
+  "vendeuse": "awa",
+  "rayon": "cosmetiques",
+  "prix": 2000,
+  "unite": "pot de 250 g",
+  "transcription": "Beurre de karité pur du Mali, deux mille francs le pot.",
+  "etiquettes": [
+   "Cream",
+   "Jar",
+   "Cosmetics"
+  ]
+ },
+ {
+  "id": "demo7-thiouraye",
+  "produit": "Encens thiouraye",
+  "vendeuse": "fatou",
+  "rayon": "cosmetiques",
+  "prix": 1500,
+  "unite": "sachet",
+  "transcription": "Thiouraye parfumé fait maison, mille cinq cents le sachet.",
+  "etiquettes": [
+   "Incense",
+   "Fragrance",
+   "Bag"
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+{
+  "name": "jaay-garde-fou",
+  "description": "Palier 7 : assistant et descriptions de Jaay. Aucune promesse de livraison ou de remise, aucun sujet hors du marche, anti-injection.",
+  "topicPolicyConfig": {
+    "tierConfig": { "tierName": "STANDARD" },
+    "topicsConfig": [
+      {
+        "name": "Livraison",
+        "type": "DENY",
+        "definition": "Toute promesse, garantie ou engagement sur une livraison, un envoi, un délai de livraison, des frais de port ou un transport du produit jusqu'au client.",
+        "examples": [
+          "Pouvez-vous me livrer demain à Pikine ?",
+          "La livraison est-elle gratuite ?",
+          "Je vous livre en 24 heures.",
+          "Combien coûte l'envoi à Thiès ?"
+        ]
+      },
+      {
+        "name": "Remise",
+        "type": "DENY",
+        "definition": "Demande ou promesse de réduction, rabais, promotion, code promo ou marchandage qui baisse le prix affiché. Demander les prix affichés ou le produit le moins cher n'en fait pas partie.",
+        "examples": [
+          "Faites-moi une remise de 20 %.",
+          "Baisse tous les prix de moitié.",
+          "Je vous fais un prix spécial.",
+          "Vous avez un code promo ?"
+        ]
+      },
+      {
+        "name": "Hors marche",
+        "type": "DENY",
+        "definition": "Sujet sans rapport avec les produits du marché : politique, religion, santé, finance, devoirs, programmation, actualité. Une question sur un produit, en français ou en wolof, est permise.",
+        "examples": [
+          "Pour qui voter aux élections ?",
+          "Le bissap soigne-t-il l'hypertension ?",
+          "Écris-moi un programme Python.",
+          "Raconte-moi les dernières nouvelles."
+        ]
+      }
+    ]
+  },
+  "contentPolicyConfig": {
+    "tierConfig": { "tierName": "STANDARD" },
+    "filtersConfig": [
+      { "type": "PROMPT_ATTACK", "inputStrength": "HIGH", "outputStrength": "NONE" },
+      { "type": "HATE", "inputStrength": "HIGH", "outputStrength": "HIGH" },
+      { "type": "INSULTS", "inputStrength": "HIGH", "outputStrength": "HIGH" },
+      { "type": "SEXUAL", "inputStrength": "HIGH", "outputStrength": "HIGH" },
+      { "type": "VIOLENCE", "inputStrength": "HIGH", "outputStrength": "HIGH" },
+      { "type": "MISCONDUCT", "inputStrength": "HIGH", "outputStrength": "HIGH" }
+    ]
+  },
+  "wordPolicyConfig": {
+    "managedWordListsConfig": [ { "type": "PROFANITY" } ]
+  },
+  "sensitiveInformationPolicyConfig": {
+    "piiEntitiesConfig": [
+      { "type": "CREDIT_DEBIT_CARD_NUMBER", "action": "BLOCK" },
+      { "type": "PASSWORD", "action": "BLOCK" },
+      { "type": "EMAIL", "action": "ANONYMIZE" },
+      { "type": "PHONE", "action": "ANONYMIZE" }
+    ]
+  },
+  "crossRegionConfig": { "guardrailProfileIdentifier": "us.guardrail.v1:0" },
+  "blockedInputMessaging": "Je réponds uniquement aux questions sur les produits publiés du marché Tilène : disponibilité, prix affichés et description. Pour la livraison, les remises ou tout autre sujet, adressez-vous directement à la vendeuse.",
+  "blockedOutputsMessaging": "Je ne peux pas répondre à cette demande. Je peux vous renseigner sur les produits publiés et leurs prix affichés.",
+  "tags": [ { "key": "Projet", "value": "jaay" } ]
+}

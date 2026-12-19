@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListerLireEtPublierLesProduits",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:Scan",
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:us-east-1:502663752660:table/jaay-produits"
+    },
+    {
+      "Sid": "LireLeCodeVendeuseChiffre",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "arn:aws:ssm:us-east-1:502663752660:parameter/jaay/code-vendeuse"
+    },
+    {
+      "Sid": "AppelerLeModeleViaLeProfilUS",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:502663752660:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+      ]
+    },
+    {
+      "Sid": "AppliquerLeGardeFou",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:502663752660:guardrail/trqdpih2iiy4",
+        "arn:aws:bedrock:*:502663752660:guardrail-profile/us.guardrail.v1:0",
+        "arn:aws:bedrock:*::guardrail-profile/us.guardrail.v1:0"
+      ]
+    }
+  ]
+}

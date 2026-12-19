@@ -101,3 +101,16 @@ Règle suivie : ne corriger que des mots **ambigus pour tous les produits**, jam
 
 Tests du palier : 4 passages × 18 photos + 1 essai = 73 photos ≈ **0,15 $** (couvert par les crédits).
 Les produits et photos de test ont été supprimés après mesure : la table est revenue à ses 2 produits.
+
+## Nouveau compte (17/12/2026)
+
+Le projet a été redéployé sur le compte 851844343568 (voir [docs/migration-compte.md](../migration-compte.md)) :
+même code, même table de rayons, mêmes seuils. Relance du test sur le bucket `jaay-equipe3-medias-851844343568`
+et la table `jaay-equipe3-produits` :
+
+```
+.\scripts\palier5-tester.ps1 -Bucket jaay-equipe3-medias-851844343568 -Table jaay-equipe3-produits
+```
+
+Résultat identique à l'ancien compte : **16/17 photos dans le bon rayon**, la photo sans produit
+(`aucun__mur.jpg`) est **signalée**. Fichier : `tests/resultats/palier5-20261217-1822.csv`.

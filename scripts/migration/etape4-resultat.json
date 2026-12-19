@@ -1,0 +1,10 @@
+{
+  "guardrail_id": "ayjvvcx4jg4z",
+  "guardrail_version": "2",
+  "urls": {
+    "jaay-equipe3-produits": "https://ixtuaovf2adc4cp6cdbe7wxgbe0yxacs.lambda-url.us-east-1.on.aws/",
+    "jaay-equipe3-url-photo": "https://4tragqz5nwnetmqz3fehog2nxu0qrdel.lambda-url.us-east-1.on.aws/",
+    "jaay-equipe3-assistant": "https://zjyylabelhde3oesj3kvekgkha0becep.lambda-url.us-east-1.on.aws/",
+    "jaay-equipe3-validation": "https://gexmoen6xhq5oamlk3yesw4r5q0wrwej.lambda-url.us-east-1.on.aws/"
+  }
+}

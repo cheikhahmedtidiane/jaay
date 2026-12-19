@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://zjyylabelhde3oesj3kvekgkha0becep.lambda-url.us-east-1.on.aws; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#16123a">
+<title>Jaay · L'assistant du marché Tilène</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/jaay.css">
+<script src="assets/jaay.js" defer></script>
+</head>
+<body data-page="assistant">
+<header class="entete defile">
+  <div class="conteneur">
+    <a class="logo" href="index.html" aria-label="Jaay, accueil"><img src="assets/logo.svg" alt="" width="40" height="40"><span>Jaay<small>Marché Tilène · Dakar</small></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html#catalogue">Catalogue</a>
+      <a href="index.html#vendeuses">Vendeuses</a>
+      <a href="assistant.html" aria-current="page">Assistant</a>
+      <a href="vendeuse.html">Espace vendeuse</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Passer en mode sombre" aria-pressed="false"><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main class="page-chat">
+  <section class="cote motif-tissus">
+    <span class="surtitre">Assistant IA</span>
+    <h1>Demandez, <em class="accent">Jaay connaît chaque étal.</em></h1>
+    <p>Posez votre question comme au marché. Jaay répond uniquement à partir des fiches validées par les vendeuses.</p>
+    <div class="regles">
+      <span>Des produits et des prix réels, jamais inventés</span>
+      <span>Il le dit quand un produit n'est pas au catalogue</span>
+      <span>Ni livraison ni remise promises : la vendeuse décide</span>
+      <span>Protégé contre les tentatives de manipulation</span>
+    </div>
+  </section>
+  <section class="discussion" id="discussion" aria-label="Discussion avec l'assistant"></section>
+</main>
+</body>
+</html>
