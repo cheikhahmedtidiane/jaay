@@ -1,0 +1,11 @@
+﻿controle;resultat;detail
+Dépôt public avec statut=publie;ok;HTTP 200, enregistré en « brouillon », description ignorée
+Catalogue public sans brouillon;ok;74 produit(s) publié(s) renvoyé(s)
+Espace vendeuse sans code;ok;HTTP 401
+Espace vendeuse, mauvais code;ok;HTTP 401
+Espace vendeuse, bon code;ok;HTTP 200
+Publication avec prix et rayon invalides;ok;"HTTP 400 : prix invalide (entier en F CFA, entre 1 et 1 000 000) ; rayon inconnu"
+Publication d'un produit signalé;ok;HTTP 409
+Publication d'un identifiant inventé;ok;HTTP 409, rien créé
+Publication d'un brouillon valide;ok;HTTP 200
+Modification publique d'un produit publié;ok;HTTP 409
